@@ -11,8 +11,30 @@ import Reportes from "./pages/Reportes";
 
 function App() {
 
+  // ==========================
+  // ESTADOS DEL MÓDULO RESERVAS
+  // ==========================
+
   const [reservas, setReservas] = useState([]);
   const [reservaEditar, setReservaEditar] = useState(null);
+
+  // ===============================
+  // ESTADOS DEL MÓDULO HABITACIONES
+  // ===============================
+
+  const [habitaciones, setHabitaciones] = useState([]);
+  const [habitacionEditar, setHabitacionEditar] = useState(null);
+
+  // ==========================
+  // ESTADOS DEL MÓDULO PAGOS
+  // ==========================
+
+  const [pagos, setPagos] = useState([]);
+  const [pagoEditar, setPagoEditar] = useState(null);
+
+  // ==========================
+  // FUNCIONES DE RESERVAS
+  // ==========================
 
   function agregarReserva(reservaNueva) {
     setReservas([...reservas, reservaNueva]);
@@ -36,6 +58,58 @@ function App() {
     setReservaEditar(null);
   }
 
+  // =================================
+  // FUNCIONES DE HABITACIONES
+  // =================================
+
+  function agregarHabitacion(habitacionNueva) {
+    setHabitaciones([...habitaciones, habitacionNueva]);
+  }
+
+  function eliminarHabitacion(id) {
+    setHabitaciones(habitaciones.filter(h => h.id !== id));
+  }
+
+  function editarHabitacion(habitacion) {
+    setHabitacionEditar(habitacion);
+  }
+
+  function actualizarHabitacion(habitacionActualizada) {
+
+    const nuevasHabitaciones = habitaciones.map((h) =>
+      h.id === habitacionActualizada.id ? habitacionActualizada : h
+    );
+
+    setHabitaciones(nuevasHabitaciones);
+    setHabitacionEditar(null);
+  }
+
+  // ==========================
+  // FUNCIONES DE PAGOS
+  // ==========================
+
+  function agregarPago(pagoNuevo) {
+    setPagos([...pagos, pagoNuevo]);
+  }
+
+  function eliminarPago(id) {
+    setPagos(pagos.filter(p => p.id !== id));
+  }
+
+  function editarPago(pago) {
+    setPagoEditar(pago);
+  }
+
+  function actualizarPago(pagoActualizado) {
+
+    const nuevosPagos = pagos.map((p) =>
+      p.id === pagoActualizado.id ? pagoActualizado : p
+    );
+
+    setPagos(nuevosPagos);
+    setPagoEditar(null);
+  }
+
   return (
 
     <BrowserRouter>
@@ -44,7 +118,10 @@ function App() {
 
       <Routes>
 
-        <Route path="/" element={<Inicio />} />
+        <Route
+          path="/"
+          element={<Inicio />}
+        />
 
         <Route
           path="/reservas"
@@ -60,11 +137,38 @@ function App() {
           }
         />
 
-        <Route path="/habitaciones" element={<Habitaciones />} />
+        <Route
+          path="/habitaciones"
+          element={
+            <Habitaciones
+              habitaciones={habitaciones}
+              agregarHabitacion={agregarHabitacion}
+              eliminarHabitacion={eliminarHabitacion}
+              editarHabitacion={editarHabitacion}
+              actualizarHabitacion={actualizarHabitacion}
+              habitacionEditar={habitacionEditar}
+            />
+          }
+        />
 
-        <Route path="/pagos" element={<Pagos />} />
+        <Route
+          path="/pagos"
+          element={
+            <Pagos
+              pagos={pagos}
+              agregarPago={agregarPago}
+              eliminarPago={eliminarPago}
+              editarPago={editarPago}
+              actualizarPago={actualizarPago}
+              pagoEditar={pagoEditar}
+            />
+          }
+        />
 
-        <Route path="/reportes" element={<Reportes />} />
+        <Route
+          path="/reportes"
+          element={<Reportes />}
+        />
 
       </Routes>
 

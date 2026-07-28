@@ -1,16 +1,110 @@
-# React + Vite
+# 🏨 Sistema Hotelero Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Descripción
 
-Currently, two official plugins are available:
+Sistema Hotelero desarrollado con **React JS** como evidencia de producto:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**GA7-220501096-AA4-EV03 – Componente frontend del proyecto formativo y proyectos de clase.**
 
-## React Compiler
+El proyecto corresponde al desarrollo del frontend de un sistema hotelero, aplicando componentes de React, JSX, Hooks y React Router.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the Oxlint configuration
+## Tecnologías utilizadas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React JS
+- Vite
+- React Router DOM
+- JavaScript
+- CSS3
+- HTML5
+
+---
+
+## Módulos del sistema
+
+- 🏠 Inicio (Dashboard)
+- 📅 Reservas (CRUD completo)
+- 🛏 Habitaciones
+- 💳 Pagos
+- 📊 Reportes
+
+> Actualmente el módulo de **Reservas** es el que se encuentra completamente implementado.
+
+---
+
+## Funcionalidades
+
+- Crear reservas.
+- Consultar reservas.
+- Editar reservas.
+- Eliminar reservas.
+- Navegación entre módulos mediante React Router.
+- Interfaz responsive y organizada mediante componentes.
+
+---
+
+## Estructura del proyecto
+
+```text
+src/
+│
+├── components/
+│   ├── Navbar.jsx
+│   ├── ReservaForm.jsx
+│   └── ReservaTable.jsx
+│
+├── pages/
+│   ├── Inicio.jsx
+│   ├── Reservas.jsx
+│   ├── Habitaciones.jsx
+│   ├── Pagos.jsx
+│   └── Reportes.jsx
+│
+├── styles/
+│
+├── App.jsx
+└── main.jsx
+```
+
+---
+
+## Instalación
+
+1. Clonar el repositorio.
+
+```bash
+git clone https://github.com/villo33/hotel-frontend-react.git
+```
+
+2. Instalar las dependencias.
+
+```bash
+npm install
+```
+
+3. Ejecutar el proyecto.
+
+```bash
+npm run dev
+```
+
+4. Abrir el navegador en:
+
+```
+http://localhost:5173
+```
+
+---
+
+## Autor
+
+**Ovidio Miguel Camaño Romero**
+
+Programa: Análisis y Desarrollo de Software - SENA
+
+---
+
+## Repositorio
+
+https://github.com/villo33/hotel-frontend-react
