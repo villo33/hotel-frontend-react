@@ -1,8 +1,8 @@
 function Reportes({
 
-    reservas,
-    habitaciones,
-    pagos
+    reservas = [],
+    habitaciones = [],
+    pagos = []
 
 }) {
 

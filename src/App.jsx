@@ -165,11 +165,16 @@ function App() {
           }
         />
 
-        <Route
-          path="/reportes"
-          element={<Reportes />}
-        />
-
+              <Route
+              path="/reportes"
+             element={
+             <Reportes
+             reservas={reservas}
+              habitaciones={habitaciones}
+             pagos={pagos}
+            />
+  }
+/>
       </Routes>
 
     </BrowserRouter>
