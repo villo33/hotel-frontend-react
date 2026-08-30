@@ -2,96 +2,146 @@ import PagoForm from "../components/PagoForm";
 import PagoTable from "../components/PagoTable";
 
 function Pagos({
-
     pagos,
+    reservas,
     agregarPago,
     eliminarPago,
     editarPago,
     actualizarPago,
     pagoEditar
-
 }) {
 
     const totalPagos = pagos.length;
 
-    const pagados = pagos.filter(p => p.estado === "Pagado").length;
+    const pagados = pagos.filter(
+        p => p.estado === "Pagado"
+    ).length;
 
-    const pendientes = pagos.filter(p => p.estado === "Pendiente").length;
+    const pendientes = pagos.filter(
+        p => p.estado === "Pendiente"
+    ).length;
 
-    const parciales = pagos.filter(p => p.estado === "Parcial").length;
+    const parciales = pagos.filter(
+        p => p.estado === "Parcial"
+    ).length;
 
     return (
 
-        <main className="contenedor">
+        <main className="contenedor pagos">
 
-            <h1>Sistema de Gestión Hotelera</h1>
+            <div className="titulo-modulo">
 
-            <h2>💳 Módulo de Pagos</h2>
+                <p className="subtitulo-modulo">
+                    CASA NOA COLONIAL ROOMS
+                </p>
 
-            <p>
+                <h1>Módulo de Pagos</h1>
 
-                Administración de pagos realizados por los huéspedes.
+                <p className="descripcion-modulo">
+                    Administración de pagos realizados por los huéspedes.
+                </p>
 
-            </p>
+            </div>
+
 
             <div className="estadisticas">
 
-                <div className="card">
+                <div className="card pago-card">
+
+                    <div className="icon-pago">
+                        💳
+                    </div>
 
                     <h3>Total Pagos</h3>
 
                     <h2>{totalPagos}</h2>
 
+                    <p>Pagos registrados</p>
+
                 </div>
 
-                <div className="card">
+
+                <div className="card pago-card">
+
+                    <div className="icon-pago">
+                        ✓
+                    </div>
 
                     <h3>Pagados</h3>
 
                     <h2>{pagados}</h2>
 
+                    <p>Pagos completados</p>
+
                 </div>
 
-                <div className="card">
+
+                <div className="card pago-card">
+
+                    <div className="icon-pago">
+                        ⏳
+                    </div>
 
                     <h3>Pendientes</h3>
 
                     <h2>{pendientes}</h2>
 
+                    <p>Pagos pendientes</p>
+
                 </div>
 
-                <div className="card">
+
+                <div className="card pago-card">
+
+                    <div className="icon-pago">
+                        ◐
+                    </div>
 
                     <h3>Parciales</h3>
 
                     <h2>{parciales}</h2>
 
+                    <p>Pagos parciales</p>
+
                 </div>
 
             </div>
 
-            <PagoForm
 
-                agregarPago={agregarPago}
-                actualizarPago={actualizarPago}
-                pagoEditar={pagoEditar}
+            <section className="formulario-pago">
 
-            />
+                <p className="section-title">
+                    GESTIÓN DE PAGOS
+                </p>
 
-            <br />
+                <PagoForm
+                    agregarPago={agregarPago}
+                    actualizarPago={actualizarPago}
+                    pagoEditar={pagoEditar}
+                    reservas={reservas}
+                    pagos={pagos}
+                />
 
-            <PagoTable
+            </section>
 
-                pagos={pagos}
-                eliminarPago={eliminarPago}
-                editarPago={editarPago}
 
-            />
+            <section className="listado-pagos">
+
+                <p className="section-title">
+                    REGISTROS DEL HOTEL
+                </p>
+
+                <PagoTable
+                    pagos={pagos}
+                    eliminarPago={eliminarPago}
+                    editarPago={editarPago}
+                />
+
+            </section>
 
         </main>
 
     );
-
 }
 
 export default Pagos;

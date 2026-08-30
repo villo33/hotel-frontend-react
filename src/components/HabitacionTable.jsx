@@ -1,92 +1,136 @@
 function HabitacionTable({
 
-    habitaciones,
-    eliminarHabitacion,
-    editarHabitacion
+  habitaciones,
+  eliminarHabitacion,
+  editarHabitacion
 
 }) {
 
-    if (habitaciones.length === 0) {
+  return (
 
-        return (
+    <section className="tarjeta-listado">
 
-            <div>
-
-                <h3>Listado de Habitaciones</h3>
-
-                <p>No hay habitaciones registradas.</p>
-
-            </div>
-
-        );
-
-    }
-
-    return (
+      <div className="titulo-listado">
 
         <div>
 
-            <h3>Listado de Habitaciones</h3>
+          <p className="etiqueta-seccion">
+            GESTIÓN
+          </p>
 
-            <table border="1" width="100%">
-
-                <thead>
-
-                    <tr>
-
-                        <th>Número</th>
-                        <th>Tipo</th>
-                        <th>Precio</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    {habitaciones.map((habitacion) => (
-
-                        <tr key={habitacion.id}>
-
-                            <td>{habitacion.numero}</td>
-
-                            <td>{habitacion.tipo}</td>
-
-                            <td>${habitacion.precio}</td>
-
-                            <td>{habitacion.estado}</td>
-
-                            <td>
-
-                                <button
-                                    onClick={() => editarHabitacion(habitacion)}
-                                >
-                                    ✏️ Editar
-                                </button>
-
-                                {" "}
-
-                                <button
-                                    onClick={() => eliminarHabitacion(habitacion.id)}
-                                >
-                                    🗑 Eliminar
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-                    ))}
-
-                </tbody>
-
-            </table>
+          <h2>Listado de Habitaciones</h2>
 
         </div>
 
-    );
+        <div className="contador-reservas">
+
+          {habitaciones.length} habitación
+          {habitaciones.length !== 1 ? "es" : ""}
+
+        </div>
+
+      </div>
+
+
+      {habitaciones.length === 0 ? (
+
+        <div className="sin-reservas">
+
+          <div className="icono-vacio">
+            ⌂
+          </div>
+
+          <h3>No hay habitaciones registradas</h3>
+
+          <p>
+            Las habitaciones que registre aparecerán aquí.
+          </p>
+
+        </div>
+
+      ) : (
+
+        <div className="tabla-contenedor">
+
+          <table className="tabla-reservas">
+
+            <thead>
+
+              <tr>
+
+                <th>Número</th>
+                <th>Tipo</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              {habitaciones.map((habitacion) => (
+
+                <tr key={habitacion.id}>
+
+                  <td className="numero-habitacion">
+                    {habitacion.numero}
+                  </td>
+
+                  <td className="cliente-reserva">
+                    {habitacion.tipo}
+                  </td>
+
+                  <td>
+                    ${Number(habitacion.precio).toLocaleString("es-CO")}
+                  </td>
+
+                  <td>
+
+                    <span
+                      className={`estado-habitacion estado-${habitacion.estado
+                        .toLowerCase()
+                        .replace("ó", "o")}`}
+                    >
+                      {habitacion.estado}
+                    </span>
+
+                  </td>
+
+                  <td className="acciones">
+
+                    <button
+                      className="boton-editar"
+                      onClick={() => editarHabitacion(habitacion)}
+                    >
+                      Editar
+                    </button>
+
+                    <button
+                      className="boton-eliminar"
+                      onClick={() => eliminarHabitacion(habitacion.id)}
+                    >
+                      Eliminar
+                    </button>
+
+                  </td>
+
+                </tr>
+
+              ))}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      )}
+
+    </section>
+
+  );
 
 }
 

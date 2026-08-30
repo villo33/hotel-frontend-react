@@ -2,146 +2,199 @@ import { useState, useEffect } from "react";
 
 function HabitacionForm({
 
-    agregarHabitacion,
-    actualizarHabitacion,
-    habitacionEditar
+  agregarHabitacion,
+  actualizarHabitacion,
+  habitacionEditar
 
 }) {
 
-    const [numero, setNumero] = useState("");
-    const [tipo, setTipo] = useState("");
-    const [precio, setPrecio] = useState("");
-    const [estado, setEstado] = useState("");
+  const [numero, setNumero] = useState("");
+  const [tipo, setTipo] = useState("");
+  const [precio, setPrecio] = useState("");
+  const [estado, setEstado] = useState("");
 
-    useEffect(() => {
+  useEffect(() => {
 
-        if (habitacionEditar) {
+    if (habitacionEditar) {
 
-            setNumero(habitacionEditar.numero);
-            setTipo(habitacionEditar.tipo);
-            setPrecio(habitacionEditar.precio);
-            setEstado(habitacionEditar.estado);
-
-        }
-
-    }, [habitacionEditar]);
-
-    function manejarSubmit(e) {
-
-        e.preventDefault();
-
-        const nuevaHabitacion = {
-
-            id: habitacionEditar
-                ? habitacionEditar.id
-                : Date.now(),
-
-            numero,
-            tipo,
-            precio,
-            estado
-
-        };
-
-        if (habitacionEditar) {
-
-            actualizarHabitacion(nuevaHabitacion);
-
-        } else {
-
-            agregarHabitacion(nuevaHabitacion);
-
-        }
-
-        setNumero("");
-        setTipo("");
-        setPrecio("");
-        setEstado("");
+      setNumero(habitacionEditar.numero);
+      setTipo(habitacionEditar.tipo);
+      setPrecio(habitacionEditar.precio);
+      setEstado(habitacionEditar.estado);
 
     }
 
-    return (
+  }, [habitacionEditar]);
 
-        <form onSubmit={manejarSubmit}>
+  function manejarSubmit(e) {
 
-            <h3>Registro de Habitaciones</h3>
+    e.preventDefault();
 
-            <input
-                type="text"
-                placeholder="Número"
-                value={numero}
-                onChange={(e) => setNumero(e.target.value)}
-            />
+    const nuevaHabitacion = {
 
-            <br /><br />
+      id: habitacionEditar
+        ? habitacionEditar.id
+        : Date.now(),
 
-            <select
-                value={tipo}
-                onChange={(e) => setTipo(e.target.value)}
-            >
+      numero,
+      tipo,
+      precio,
+      estado
 
-                <option value="">Seleccione tipo</option>
+    };
 
-                <option>Sencilla</option>
+    if (habitacionEditar) {
 
-                <option>Doble</option>
+      actualizarHabitacion(nuevaHabitacion);
 
-                <option>Suite</option>
+    } else {
 
-                <option>Familiar</option>
+      agregarHabitacion(nuevaHabitacion);
 
-                <option>King Room</option>
+    }
 
-                <option>Deluxe Queen</option>
- 
-                <option>Superior King</option>
+    setNumero("");
+    setTipo("");
+    setPrecio("");
+    setEstado("");
 
-              <option>Deluxe DBL with Balcony</option>
+  }
 
-                <option>Family Suite</option>
+  return (
 
-            </select>
+    <section className="tarjeta-formulario">
 
-            <br /><br />
+      <div className="titulo-formulario">
 
-            <input
-                type="number"
-                placeholder="Precio"
-                value={precio}
-                onChange={(e) => setPrecio(e.target.value)}
-            />
+        <div className="icono-formulario">
+          {habitacionEditar ? "✎" : "⌂"}
+        </div>
 
-            <br /><br />
+        <div>
 
-            <select
-                value={estado}
-                onChange={(e) => setEstado(e.target.value)}
-            >
+          <p className="etiqueta-seccion">
+            HABITACIONES
+          </p>
 
-                <option value="">Estado</option>
+          <h2>
+            {habitacionEditar
+              ? "Editar Habitación"
+              : "Registrar Habitación"}
+          </h2>
 
-                <option>Disponible</option>
+        </div>
 
-                <option>Ocupada</option>
+      </div>
 
-                <option>Limpieza</option>
 
-                <option>Mantenimiento</option>
+      <form
+        className="formulario-reserva"
+        onSubmit={manejarSubmit}
+      >
 
-            </select>
+        <div className="campo">
 
-            <br /><br />
+          <label>Número de habitación</label>
 
-            <button type="submit">
+          <input
+            type="text"
+            placeholder="Ej. 101"
+            value={numero}
+            onChange={(e) => setNumero(e.target.value)}
+            required
+          />
 
-                {habitacionEditar ? "Actualizar Habitación" : "Guardar Habitación"}
+        </div>
 
-            </button>
 
-        </form>
+        <div className="campo">
 
-    );
+          <label>Tipo de habitación</label>
 
+          <select
+            value={tipo}
+            onChange={(e) => setTipo(e.target.value)}
+            required
+          >
+
+            <option value="">
+              Seleccione tipo
+            </option>
+
+            <option>Sencilla</option>
+            <option>Doble</option>
+            <option>Suite</option>
+            <option>Familiar</option>
+            <option>King Room</option>
+            <option>Deluxe Queen</option>
+            <option>Superior King</option>
+            <option>Deluxe DBL with Balcony</option>
+            <option>Family Suite</option>
+
+          </select>
+
+        </div>
+
+
+        <div className="campo">
+
+          <label>Precio por noche</label>
+
+          <input
+            type="number"
+            placeholder="Ej. 250000"
+            value={precio}
+            onChange={(e) => setPrecio(e.target.value)}
+            required
+          />
+
+        </div>
+
+
+        <div className="campo">
+
+          <label>Estado</label>
+
+          <select
+            value={estado}
+            onChange={(e) => setEstado(e.target.value)}
+            required
+          >
+
+            <option value="">
+              Seleccione estado
+            </option>
+
+            <option>Disponible</option>
+            <option>Ocupada</option>
+            <option>Limpieza</option>
+            <option>Mantenimiento</option>
+
+          </select>
+
+        </div>
+
+
+        <div className="contenedor-boton">
+
+          <button
+            className="boton-principal"
+            type="submit"
+          >
+
+            {habitacionEditar
+              ? "Actualizar Habitación"
+              : "Guardar Habitación"}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  );
 }
 
 export default HabitacionForm;

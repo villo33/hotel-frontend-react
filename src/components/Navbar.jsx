@@ -1,33 +1,61 @@
 import { Link } from "react-router-dom";
 
-function Navbar() {
+function Navbar({ cerrarSesion }) {
 
   return (
 
-    <header>
+    <header className="navbar">
 
-      <h1>🏨 Sistema Hotelero</h1>
+      <div className="logo">
 
-      <p>Gestión Integral del Hotel</p>
+        CASA NOA
 
-      <nav>
+        <span>
+          COLONIAL ROOMS
+        </span>
 
-        <Link to="/">Inicio</Link>{" | "}
+      </div>
 
-        <Link to="/reservas">Reservas</Link>{" | "}
 
-        <Link to="/habitaciones">Habitaciones</Link>{" | "}
+      <nav className="menu">
 
-        <Link to="/pagos">Pagos</Link>{" | "}
+        <Link to="/">
+          Inicio
+        </Link>
 
-        <Link to="/reportes">Reportes</Link>
+        <Link to="/calendario">
+          Calendario
+        </Link>
+
+        <Link to="/reservas">
+          Reservas
+        </Link>
+
+        <Link to="/habitaciones">
+          Habitaciones
+        </Link>
+
+        <Link to="/pagos">
+          Pagos
+        </Link>
+
+        <Link to="/reportes">
+          Reportes
+        </Link>
+
+
+        <button
+          className="boton-cerrar-sesion"
+          onClick={cerrarSesion}
+        >
+          Cerrar sesión
+        </button>
 
       </nav>
 
     </header>
 
   );
-
 }
 
 export default Navbar;

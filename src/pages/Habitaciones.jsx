@@ -17,44 +17,67 @@ function Habitaciones({
 
   return (
 
-    <main className="contenedor">
+    <main className="pagina">
 
-      <h1>Sistema de Gestión Hotelera</h1>
+      <div className="encabezado-pagina">
 
-      <h2>🛏 Módulo de Habitaciones</h2>
+        <p className="titulo-pequeno">
+          CASA NOA · GESTIÓN HOTELERA
+        </p>
 
-      <p>
-        Administre las habitaciones del hotel, su estado y disponibilidad.
-      </p>
+        <h1>Módulo de Habitaciones</h1>
 
-      <div className="estadisticas">
+        <p className="descripcion-pagina">
+          Administre las habitaciones del hotel, su estado y disponibilidad.
+        </p>
 
-        <div className="card">
-          <h3>Total</h3>
-          <h2>{habitaciones.length}</h2>
+      </div>
+
+
+      <div className="estadisticas-habitaciones">
+
+        <div className="estadistica-habitacion">
+          <span className="icono-estadistica">⌂</span>
+          <div>
+            <p>Total</p>
+            <strong>{habitaciones.length}</strong>
+          </div>
         </div>
 
-        <div className="card">
-          <h3>Disponibles</h3>
-          <h2>{disponibles}</h2>
+        <div className="estadistica-habitacion">
+          <span className="icono-estadistica">✓</span>
+          <div>
+            <p>Disponibles</p>
+            <strong>{disponibles}</strong>
+          </div>
         </div>
 
-        <div className="card">
-          <h3>Ocupadas</h3>
-          <h2>{ocupadas}</h2>
+        <div className="estadistica-habitacion">
+          <span className="icono-estadistica">●</span>
+          <div>
+            <p>Ocupadas</p>
+            <strong>{ocupadas}</strong>
+          </div>
         </div>
 
-        <div className="card">
-          <h3>Limpieza</h3>
-          <h2>{limpieza}</h2>
+        <div className="estadistica-habitacion">
+          <span className="icono-estadistica">✦</span>
+          <div>
+            <p>Limpieza</p>
+            <strong>{limpieza}</strong>
+          </div>
         </div>
 
-        <div className="card">
-          <h3>Mantenimiento</h3>
-          <h2>{mantenimiento}</h2>
+        <div className="estadistica-habitacion">
+          <span className="icono-estadistica">⚙</span>
+          <div>
+            <p>Mantenimiento</p>
+            <strong>{mantenimiento}</strong>
+          </div>
         </div>
 
       </div>
+
 
       <HabitacionForm
         agregarHabitacion={agregarHabitacion}
@@ -62,7 +85,6 @@ function Habitaciones({
         habitacionEditar={habitacionEditar}
       />
 
-      <br />
 
       <HabitacionTable
         habitaciones={habitaciones}
@@ -73,7 +95,6 @@ function Habitaciones({
     </main>
 
   );
-
 }
 
 export default Habitaciones;

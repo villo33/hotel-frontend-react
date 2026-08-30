@@ -2,54 +2,149 @@ import { Link } from "react-router-dom";
 
 function Inicio() {
   return (
-    <main>
+    <main className="inicio">
 
-      <h2>🏨 Bienvenido al Sistema Hotelero</h2>
+      <section className="inicio-hero">
 
-      <p>
-        Administre de forma fácil las reservas, habitaciones,
-        pagos y reportes del hotel.
-      </p>
+        <div className="inicio-contenido">
 
-      <div className="dashboard">
+          <p className="inicio-pequeno">
+            SISTEMA DE GESTIÓN HOTELERA
+          </p>
 
-        <div className="card">
-          <h3>📅 Reservas</h3>
-          <p>Registrar, editar y eliminar reservas.</p>
+          <h1>
+            Casa Noa
+            <span>Colonial Rooms</span>
+          </h1>
 
-          <Link to="/reservas">
-            <button>Ingresar</button>
-          </Link>
+          <p className="inicio-descripcion">
+            Administre de forma sencilla las reservas, habitaciones,
+            pagos y reportes del hotel desde un solo lugar.
+          </p>
+
         </div>
 
-        <div className="card">
-          <h3>🛏 Habitaciones</h3>
-          <p>Administración de habitaciones.</p>
+      </section>
 
-          <Link to="/habitaciones">
-            <button>Ingresar</button>
-          </Link>
+
+      <section className="modulos">
+
+        <p className="titulo-seccion">
+          ADMINISTRACIÓN DEL HOTEL
+        </p>
+
+        <h2>
+          ¿Qué desea administrar?
+        </h2>
+
+        <p className="texto-seccion">
+          Seleccione una de las opciones disponibles para comenzar
+          a gestionar la información del hotel.
+        </p>
+
+
+        <div className="modulos-grid">
+
+          <article className="modulo-card">
+
+            <div className="modulo-icono">
+              📅
+            </div>
+
+            <h3>Reservas</h3>
+
+            <p>
+              Registrar, editar y eliminar las reservas
+              del hotel.
+            </p>
+
+            <Link to="/reservas" className="modulo-boton">
+              INGRESAR
+            </Link>
+
+          </article>
+
+
+          <article className="modulo-card">
+
+            <div className="modulo-icono">
+              🛏
+            </div>
+
+            <h3>Habitaciones</h3>
+
+            <p>
+              Administrar la información y disponibilidad
+              de las habitaciones.
+            </p>
+
+            <Link to="/habitaciones" className="modulo-boton">
+              INGRESAR
+            </Link>
+
+          </article>
+
+
+          <article className="modulo-card">
+
+            <div className="modulo-icono">
+              💳
+            </div>
+
+            <h3>Pagos</h3>
+
+            <p>
+              Llevar el control de los pagos realizados
+              en el hotel.
+            </p>
+
+            <Link to="/pagos" className="modulo-boton">
+              INGRESAR
+            </Link>
+
+          </article>
+
+
+          <article className="modulo-card">
+
+            <div className="modulo-icono">
+              📊
+            </div>
+
+            <h3>Reportes</h3>
+
+            <p>
+              Consultar estadísticas y un resumen general
+              de la información.
+            </p>
+
+            <Link to="/reportes" className="modulo-boton">
+              INGRESAR
+            </Link>
+
+          </article>
+
         </div>
 
-        <div className="card">
-          <h3>💳 Pagos</h3>
-          <p>Control de pagos realizados.</p>
+      </section>
 
-          <Link to="/pagos">
-            <button>Ingresar</button>
-          </Link>
-        </div>
 
-        <div className="card">
-          <h3>📊 Reportes</h3>
-          <p>Visualización de estadísticas.</p>
+      <section className="inicio-final">
 
-          <Link to="/reportes">
-            <button>Ingresar</button>
-          </Link>
-        </div>
+        <p className="titulo-seccion">
+          CASA NOA
+        </p>
 
-      </div>
+        <h2>
+          Gestión sencilla para su hotel
+        </h2>
+
+        <p>
+          Una herramienta diseñada para facilitar
+          la administración de las operaciones hoteleras.
+        </p>
+
+      </section>
 
     </main>
   );

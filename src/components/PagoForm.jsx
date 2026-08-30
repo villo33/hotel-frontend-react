@@ -1,48 +1,191 @@
 import { useState, useEffect } from "react";
 
 function PagoForm({
-
     agregarPago,
     actualizarPago,
-    pagoEditar
-
+    pagoEditar,
+    reservas = [],
+    pagos = []
 }) {
 
-    const [cliente, setCliente] = useState("");
-    const [habitacion, setHabitacion] = useState("");
+    const [reservaId, setReservaId] = useState("");
     const [metodo, setMetodo] = useState("");
     const [valor, setValor] = useState("");
-    const [estado, setEstado] = useState("");
+
+    // =====================================
+    // CARGAR PAGO PARA EDITAR
+    // =====================================
 
     useEffect(() => {
 
         if (pagoEditar) {
 
-            setCliente(pagoEditar.cliente);
-            setHabitacion(pagoEditar.habitacion);
-            setMetodo(pagoEditar.metodo);
-            setValor(pagoEditar.valor);
-            setEstado(pagoEditar.estado);
+            setReservaId(
+                String(pagoEditar.reservaId || "")
+            );
+
+            setMetodo(
+                pagoEditar.metodo || ""
+            );
+
+            setValor(
+                pagoEditar.valor || ""
+            );
+
+        } else {
+
+            setReservaId("");
+            setMetodo("");
+            setValor("");
 
         }
 
     }, [pagoEditar]);
 
+
+    // =====================================
+    // RESERVA SELECCIONADA
+    // =====================================
+
+    const reservaSeleccionada = reservas.find(
+        r => String(r.id) === String(reservaId)
+    );
+
+
+    // =====================================
+    // CALCULAR PAGOS DE LA RESERVA
+    // =====================================
+
+    const pagosDeReserva = pagos.filter(
+        p =>
+            String(p.reservaId) ===
+            String(reservaId) &&
+            (!pagoEditar || p.id !== pagoEditar.id)
+    );
+
+
+    const totalPagado = pagosDeReserva.reduce(
+        (total, pago) =>
+            total + Number(pago.valor || 0),
+        0
+    );
+
+
+    const totalReserva = reservaSeleccionada
+        ? Number(reservaSeleccionada.total || 0)
+        : 0;
+
+
+    const saldoAntesDelPago =
+        totalReserva - totalPagado;
+
+
+    const valorActual =
+        Number(valor || 0);
+
+
+    const saldoDespuesDelPago =
+        saldoAntesDelPago - valorActual;
+
+
+    // =====================================
+    // ESTADO AUTOMÁTICO
+    // =====================================
+
+    let estado = "Pendiente";
+
+    if (valorActual > 0) {
+
+        if (saldoDespuesDelPago <= 0) {
+            estado = "Pagado";
+        } else {
+            estado = "Parcial";
+        }
+
+    } else if (totalPagado > 0) {
+
+        if (totalPagado >= totalReserva) {
+            estado = "Pagado";
+        } else {
+            estado = "Parcial";
+        }
+
+    }
+
+
+    // =====================================
+    // GUARDAR
+    // =====================================
+
     function guardar(e) {
 
         e.preventDefault();
 
+
+        if (!reservaSeleccionada) {
+
+            alert(
+                "Seleccione una reserva."
+            );
+
+            return;
+        }
+
+
+        if (!metodo) {
+
+            alert(
+                "Seleccione el método de pago."
+            );
+
+            return;
+        }
+
+
+        if (valorActual <= 0) {
+
+            alert(
+                "Ingrese un valor de pago válido."
+            );
+
+            return;
+        }
+
+
+        if (valorActual > saldoAntesDelPago) {
+
+            alert(
+                `El pago no puede superar el saldo pendiente de $${saldoAntesDelPago.toLocaleString("es-CO")}.`
+            );
+
+            return;
+        }
+
+
         const nuevoPago = {
 
-            id: pagoEditar ? pagoEditar.id : Date.now(),
+            id: pagoEditar
+                ? pagoEditar.id
+                : Date.now(),
 
-            cliente,
-            habitacion,
+            reservaId:
+                reservaSeleccionada.id,
+
+            cliente:
+                reservaSeleccionada.cliente,
+
+            habitacion:
+                reservaSeleccionada.habitacion,
+
             metodo,
-            valor,
+
+            valor:
+                valorActual,
+
             estado
 
         };
+
 
         if (pagoEditar) {
 
@@ -54,92 +197,363 @@ function PagoForm({
 
         }
 
-        setCliente("");
-        setHabitacion("");
+
+        setReservaId("");
         setMetodo("");
         setValor("");
-        setEstado("");
 
     }
 
+
     return (
 
-        <form onSubmit={guardar}>
+        <form
+            className="pago-form"
+            onSubmit={guardar}
+        >
 
-            <h3>Registro de Pagos</h3>
+            <h3>
 
-            <input
-                type="text"
-                placeholder="Cliente"
-                value={cliente}
-                onChange={(e)=>setCliente(e.target.value)}
-            />
+                {pagoEditar
+                    ? "Editar información del pago"
+                    : "Registrar nuevo pago"}
 
-            <br /><br />
+            </h3>
 
-            <input
-                type="text"
-                placeholder="Habitación"
-                value={habitacion}
-                onChange={(e)=>setHabitacion(e.target.value)}
-            />
 
-            <br /><br />
+            <div className="form-grid">
 
-            <select
-                value={metodo}
-                onChange={(e)=>setMetodo(e.target.value)}
+
+                {/* RESERVA */}
+
+                <div className="campo">
+
+                    <label>
+                        Reserva
+                    </label>
+
+                    <select
+                        value={reservaId}
+                        onChange={(e) =>
+                            setReservaId(e.target.value)
+                        }
+                        required
+                    >
+
+                        <option value="">
+                            Seleccione una reserva
+                        </option>
+
+                        {reservas.map((reserva) => {
+
+                            return (
+
+                                <option
+                                    key={reserva.id}
+                                    value={reserva.id}
+                                >
+
+                                    #{String(reserva.id).slice(-5)}
+                                    {" · "}
+                                    {reserva.cliente}
+                                    {" · Hab. "}
+                                    {reserva.habitacion}
+
+                                </option>
+
+                            );
+
+                        })}
+
+                    </select>
+
+                </div>
+
+
+                {/* CLIENTE */}
+
+                <div className="campo">
+
+                    <label>
+                        Cliente
+                    </label>
+
+                    <input
+                        type="text"
+                        value={
+                            reservaSeleccionada
+                                ? reservaSeleccionada.cliente
+                                : ""
+                        }
+                        readOnly
+                        placeholder="Se obtiene de la reserva"
+                    />
+
+                </div>
+
+
+                {/* HABITACIÓN */}
+
+                <div className="campo">
+
+                    <label>
+                        Habitación
+                    </label>
+
+                    <input
+                        type="text"
+                        value={
+                            reservaSeleccionada
+                                ? `Hab. ${reservaSeleccionada.habitacion}`
+                                : ""
+                        }
+                        readOnly
+                        placeholder="Se obtiene de la reserva"
+                    />
+
+                </div>
+
+
+                {/* TOTAL RESERVA */}
+
+                <div className="campo">
+
+                    <label>
+                        Total de la reserva
+                    </label>
+
+                    <input
+                        type="text"
+                        value={
+                            reservaSeleccionada
+                                ? `$${totalReserva.toLocaleString("es-CO")}`
+                                : ""
+                        }
+                        readOnly
+                        placeholder="$0"
+                    />
+
+                </div>
+
+
+                {/* TOTAL PAGADO */}
+
+                <div className="campo">
+
+                    <label>
+                        Total pagado
+                    </label>
+
+                    <input
+                        type="text"
+                        value={
+                            reservaSeleccionada
+                                ? `$${totalPagado.toLocaleString("es-CO")}`
+                                : ""
+                        }
+                        readOnly
+                        placeholder="$0"
+                    />
+
+                </div>
+
+
+                {/* SALDO */}
+
+                <div className="campo">
+
+                    <label>
+                        Saldo pendiente
+                    </label>
+
+                    <input
+                        type="text"
+                        value={
+                            reservaSeleccionada
+                                ? `$${Math.max(
+                                    saldoAntesDelPago,
+                                    0
+                                ).toLocaleString("es-CO")}`
+                                : ""
+                        }
+                        readOnly
+                        placeholder="$0"
+                    />
+
+                </div>
+
+
+                {/* MÉTODO */}
+
+                <div className="campo">
+
+                    <label>
+                        Método de pago
+                    </label>
+
+                    <select
+                        value={metodo}
+                        onChange={(e) =>
+                            setMetodo(e.target.value)
+                        }
+                        required
+                    >
+
+                        <option value="">
+                            Seleccione método
+                        </option>
+
+                        <option>
+                            Efectivo
+                        </option>
+
+                        <option>
+                            Tarjeta Débito
+                        </option>
+
+                        <option>
+                            Tarjeta Crédito
+                        </option>
+
+                        <option>
+                            Transferencia Bancaria
+                        </option>
+
+                        <option>
+                            Nequi
+                        </option>
+
+                        <option>
+                            Daviplata
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                {/* VALOR */}
+
+                <div className="campo">
+
+                    <label>
+                        Valor del pago
+                    </label>
+
+                    <input
+                        type="number"
+                        min="1"
+                        max={
+                            saldoAntesDelPago > 0
+                                ? saldoAntesDelPago
+                                : undefined
+                        }
+                        placeholder="Valor del pago"
+                        value={valor}
+                        onChange={(e) =>
+                            setValor(e.target.value)
+                        }
+                        required
+                    />
+
+                </div>
+
+            </div>
+
+
+            {/* RESUMEN */}
+
+            {reservaSeleccionada && (
+
+                <div className="resumen-pago">
+
+                    <div>
+
+                        <span>
+                            Total
+                        </span>
+
+                        <strong>
+                            $
+                            {totalReserva.toLocaleString("es-CO")}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Este pago
+                        </span>
+
+                        <strong>
+                            $
+                            {valorActual.toLocaleString("es-CO")}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Saldo restante
+                        </span>
+
+                        <strong>
+                            $
+                            {Math.max(
+                                saldoDespuesDelPago,
+                                0
+                            ).toLocaleString("es-CO")}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Estado
+                        </span>
+
+                        <strong>
+                            {estado}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            )}
+
+
+            <button
+                className="boton-pago"
+                type="submit"
+                disabled={
+                    reservas.length === 0
+                }
             >
 
-                <option value="">Método de pago</option>
-
-                <option>Efectivo</option>
-
-                <option>Tarjeta Débito</option>
-
-                <option>Tarjeta Crédito</option>
-
-                <option>Transferencia Bancaria</option>
-
-                <option>Nequi</option>
-
-                <option>Daviplata</option>
-
-            </select>
-
-            <br /><br />
-
-            <input
-                type="number"
-                placeholder="Valor"
-                value={valor}
-                onChange={(e)=>setValor(e.target.value)}
-            />
-
-            <br /><br />
-
-            <select
-                value={estado}
-                onChange={(e)=>setEstado(e.target.value)}
-            >
-
-                <option value="">Estado</option>
-
-                <option>Pagado</option>
-
-                <option>Pendiente</option>
-
-                <option>Parcial</option>
-
-            </select>
-
-            <br /><br />
-
-            <button type="submit">
-
-                {pagoEditar ? "Actualizar Pago" : "Registrar Pago"}
+                {pagoEditar
+                    ? "Actualizar Pago"
+                    : "Registrar Pago"}
 
             </button>
+
+
+            {reservas.length === 0 && (
+
+                <p className="mensaje-pago">
+
+                    No existen reservas registradas.
+                    Primero debe crear una reserva.
+
+                </p>
+
+            )}
 
         </form>
 
