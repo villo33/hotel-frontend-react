@@ -28,7 +28,6 @@ button {
     cursor: pointer;
 }
 
-
 /* =========================================================
    PALETA CASA NOA
    ========================================================= */
@@ -37,6 +36,7 @@ button {
     --cafe-oscuro: #4b3325;
     --cafe: #6d5948;
     --cafe-suave: #8d673f;
+
     --dorado: #b58a5b;
     --dorado-claro: #d7b58b;
 
@@ -63,7 +63,6 @@ button {
     --naranja-texto: #9a3412;
 }
 
-
 /* =========================================================
    NAVBAR
    ========================================================= */
@@ -77,9 +76,6 @@ button {
     padding: 0 7%;
     color: white;
 }
-
-
-/* LOGO */
 
 .navbar .logo {
     font-family: Georgia, "Times New Roman", serif;
@@ -99,9 +95,6 @@ button {
     font-weight: normal;
 }
 
-
-/* MENU */
-
 .navbar .menu {
     display: flex;
     align-items: center;
@@ -120,9 +113,6 @@ button {
     color: var(--dorado-claro);
 }
 
-
-/* BOTÓN CERRAR SESIÓN */
-
 .boton-cerrar-sesion {
     border: 1px solid var(--dorado);
     background: transparent;
@@ -139,7 +129,6 @@ button {
     color: white;
 }
 
-
 /* =========================================================
    INICIO CASA NOA
    ========================================================= */
@@ -148,9 +137,6 @@ button {
     background: var(--fondo);
     color: var(--texto);
 }
-
-
-/* HERO */
 
 .inicio-hero {
     min-height: 430px;
@@ -206,7 +192,6 @@ button {
     line-height: 1.7;
 }
 
-
 /* =========================================================
    MÓDULOS DEL INICIO
    ========================================================= */
@@ -242,9 +227,6 @@ button {
     line-height: 1.7;
 }
 
-
-/* TARJETAS */
-
 .modulos-grid {
     display: flex;
     justify-content: center;
@@ -268,20 +250,15 @@ button {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
-
-/* ICONOS */
-
 .modulo-icono {
     width: 58px;
     height: 58px;
     margin: 0 auto 20px;
     border: 1px solid var(--dorado);
     border-radius: 50%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     font-size: 25px;
     background: #faf7f2;
 }
@@ -303,9 +280,6 @@ button {
     margin-bottom: 20px;
 }
 
-
-/* BOTÓN */
-
 .modulo-boton {
     display: inline-block;
     padding: 11px 25px;
@@ -323,9 +297,6 @@ button {
     transform: translateY(-2px);
 }
 
-
-/* PARTE FINAL */
-
 .inicio-final {
     padding: 75px 20px;
     text-align: center;
@@ -340,9 +311,8 @@ button {
     line-height: 1.7;
 }
 
-
 /* =========================================================
-   ESTRUCTURA GENERAL DE PÁGINAS
+   ESTRUCTURA GENERAL
    ========================================================= */
 
 .pagina {
@@ -350,9 +320,6 @@ button {
     padding: 55px 7% 80px;
     background: var(--fondo);
 }
-
-
-/* ENCABEZADO */
 
 .encabezado-pagina {
     max-width: 1100px;
@@ -381,7 +348,6 @@ button {
     font-size: 16px;
 }
 
-
 /* =========================================================
    FORMULARIOS GENERALES
    ========================================================= */
@@ -403,15 +369,12 @@ button {
     width: 100%;
     height: 46px;
     padding: 0 14px;
-
     border: 1px solid #d9cdbf;
     background: var(--fondo-suave);
     color: var(--texto);
-
     font-size: 14px;
     outline: none;
     border-radius: 2px;
-
     transition: 0.25s ease;
 }
 
@@ -419,28 +382,20 @@ button {
 .campo select:focus {
     border-color: var(--dorado);
     background: white;
-    box-shadow: 0 0 0 3px rgba(181, 138, 91, 0.10);
+    box-shadow: 0 0 0 3px rgba(181, 138, 91, 0.1);
 }
 
 .campo input::placeholder {
     color: #a69a91;
 }
 
-
-/* =========================================================
-   BOTÓN PRINCIPAL
-   ========================================================= */
-
 .boton-principal {
     border: none;
     background: var(--cafe-oscuro);
     color: white;
-
     padding: 14px 30px;
-
     font-size: 13px;
     letter-spacing: 1px;
-
     cursor: pointer;
     transition: 0.3s ease;
 }
@@ -450,7 +405,6 @@ button {
     transform: translateY(-1px);
 }
 
-
 /* =========================================================
    RESERVAS
    ========================================================= */
@@ -458,17 +412,11 @@ button {
 .tarjeta-formulario {
     max-width: 1100px;
     margin: 0 auto 35px;
-
     background: white;
     border: 1px solid var(--borde);
-
     padding: 35px;
-
     box-shadow: 0 8px 25px rgba(75, 51, 37, 0.07);
 }
-
-
-/* TÍTULO */
 
 .titulo-formulario {
     display: flex;
@@ -480,14 +428,11 @@ button {
 .icono-formulario {
     width: 52px;
     height: 52px;
-
     border: 1px solid var(--dorado);
     border-radius: 50%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     color: var(--dorado);
     font-size: 23px;
 }
@@ -509,9 +454,6 @@ button {
     font-weight: normal;
 }
 
-
-/* FORMULARIO RESERVA */
-
 .formulario-reserva {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -523,18 +465,12 @@ button {
     margin-top: 5px;
 }
 
-
-/* LISTADO */
-
 .tarjeta-listado {
     max-width: 1100px;
     margin: 0 auto;
-
     background: white;
     border: 1px solid var(--borde);
-
     padding: 35px;
-
     box-shadow: 0 8px 25px rgba(75, 51, 37, 0.07);
 }
 
@@ -552,9 +488,6 @@ button {
     font-size: 12px;
     border-radius: 20px;
 }
-
-
-/* TABLA RESERVAS */
 
 .tabla-contenedor {
     width: 100%;
@@ -575,7 +508,6 @@ button {
 .tabla-reservas th {
     padding: 15px 12px;
     text-align: left;
-
     font-size: 12px;
     letter-spacing: 1px;
     font-weight: normal;
@@ -609,9 +541,6 @@ button {
     font-size: 12px;
 }
 
-
-/* ACCIONES */
-
 .acciones {
     white-space: nowrap;
 }
@@ -621,10 +550,8 @@ button {
     border: none;
     padding: 8px 12px;
     margin-right: 6px;
-
     cursor: pointer;
     font-size: 12px;
-
     transition: 0.2s ease;
 }
 
@@ -648,13 +575,9 @@ button {
     color: white;
 }
 
-
-/* SIN RESERVAS */
-
 .sin-reservas {
     text-align: center;
     padding: 50px 20px;
-
     border: 1px dashed #d9cdbf;
     background: var(--fondo-suave);
 }
@@ -662,16 +585,12 @@ button {
 .icono-vacio {
     width: 55px;
     height: 55px;
-
     margin: 0 auto 18px;
-
     border: 1px solid #c5a47f;
     border-radius: 50%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     color: var(--dorado);
     font-size: 23px;
 }
@@ -679,7 +598,6 @@ button {
 .sin-reservas h3 {
     margin: 0 0 8px;
     color: var(--cafe-oscuro);
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 21px;
     font-weight: normal;
@@ -691,7 +609,6 @@ button {
     font-size: 14px;
 }
 
-
 /* =========================================================
    HABITACIONES
    ========================================================= */
@@ -699,7 +616,6 @@ button {
 .estadisticas-habitaciones {
     max-width: 1100px;
     margin: 0 auto 35px;
-
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 15px;
@@ -708,70 +624,52 @@ button {
 .estadistica-habitacion {
     background: white;
     border: 1px solid var(--borde);
-
     padding: 18px;
-
     display: flex;
     align-items: center;
     gap: 14px;
-
     box-shadow: 0 5px 18px rgba(75, 51, 37, 0.05);
 }
 
 .icono-estadistica {
     width: 42px;
     height: 42px;
-
     border: 1px solid #c5a47f;
     border-radius: 50%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     color: var(--dorado);
     font-size: 17px;
 }
 
 .estadistica-habitacion p {
     margin: 0 0 5px;
-
     color: var(--texto-suave);
     font-size: 11px;
-
     text-transform: uppercase;
     letter-spacing: 1px;
 }
 
 .estadistica-habitacion strong {
     color: var(--cafe-oscuro);
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 25px;
     font-weight: normal;
 }
 
-
-/* NÚMERO HABITACIÓN */
-
 .numero-habitacion {
     color: var(--dorado) !important;
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 17px;
     font-weight: bold;
 }
 
-
-/* ESTADOS HABITACIONES */
-
 .estado-habitacion {
     display: inline-block;
     padding: 7px 12px;
-
     font-size: 11px;
     letter-spacing: 0.5px;
-
     border-radius: 20px;
 }
 
@@ -795,7 +693,6 @@ button {
     color: #655f59;
 }
 
-
 /* =========================================================
    REPORTES
    ========================================================= */
@@ -804,9 +701,6 @@ button {
     padding: 55px 7% 80px;
 }
 
-
-/* ENCABEZADO */
-
 .titulo-modulo {
     text-align: center;
     margin-bottom: 45px;
@@ -814,21 +708,17 @@ button {
 
 .subtitulo-modulo {
     color: var(--dorado);
-
     font-family: Arial, sans-serif;
     font-size: 12px;
     letter-spacing: 4px;
-
     margin-bottom: 12px;
 }
 
 .titulo-modulo h1 {
     color: var(--cafe-oscuro);
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 42px;
     font-weight: normal;
-
     margin: 0 0 15px;
 }
 
@@ -838,15 +728,10 @@ button {
     font-size: 16px;
 }
 
-
-/* ESTADÍSTICAS */
-
 .reportes .estadisticas {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-
     gap: 22px;
-
     max-width: 1200px;
     margin: 0 auto 65px;
 }
@@ -854,14 +739,10 @@ button {
 .reportes .reporte-card {
     width: auto;
     min-height: 230px;
-
     padding: 30px 20px;
-
     text-align: center;
-
     background: white;
     border: 1px solid #e2d8ca;
-
     transition: 0.3s ease;
 }
 
@@ -870,107 +751,76 @@ button {
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
 }
 
-
-/* ICONOS */
-
 .icon-reporte {
     width: 58px;
     height: 58px;
-
     margin: 0 auto 18px;
-
     border: 1px solid var(--dorado);
     border-radius: 50%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     font-size: 25px;
 }
 
-
-/* TEXTOS */
-
 .reporte-card h3 {
     color: var(--cafe-oscuro);
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 19px;
     font-weight: normal;
-
     margin: 0 0 12px;
 }
 
 .reporte-card h1 {
     color: var(--dorado);
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 34px;
     font-weight: normal;
-
     margin: 0 0 8px;
 }
 
 .reporte-card p {
     color: #77706a;
-
     font-family: Arial, sans-serif;
     font-size: 13px;
 }
 
-
-/* RESUMEN */
-
 .resumen-reportes {
     max-width: 950px;
-
     margin: 0 auto;
     padding: 50px 45px;
-
     background: var(--fondo-beige);
-
     text-align: center;
 }
 
 .resumen-reportes .section-title {
     color: var(--dorado);
-
     font-family: Arial, sans-serif;
     font-size: 12px;
     letter-spacing: 4px;
-
     margin-bottom: 12px;
 }
 
 .resumen-reportes h2 {
     color: var(--cafe-oscuro);
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 32px;
     font-weight: normal;
-
     margin: 0 0 15px;
 }
 
 .texto-resumen {
     max-width: 650px;
     margin: 0 auto 30px;
-
     color: var(--texto-secundario);
-
     font-family: Arial, sans-serif;
     font-size: 15px;
     line-height: 1.7;
 }
 
-
-/* TABLA REPORTES */
-
 .resumen-reportes table {
     width: 100%;
     border-collapse: collapse;
-
     background: white;
     font-family: Arial, sans-serif;
 }
@@ -978,18 +828,14 @@ button {
 .resumen-reportes th {
     background: var(--cafe-oscuro);
     color: white;
-
     padding: 15px;
-
     font-size: 14px;
     font-weight: normal;
 }
 
 .resumen-reportes td {
     padding: 15px;
-
     border-bottom: 1px solid #e2d8ca;
-
     color: #5f554e;
     font-size: 14px;
 }
@@ -1007,7 +853,6 @@ button {
     font-weight: bold;
 }
 
-
 /* =========================================================
    PAGOS
    ========================================================= */
@@ -1023,21 +868,17 @@ button {
 
 .pagos .subtitulo-modulo {
     color: var(--dorado);
-
     font-family: Arial, sans-serif;
     font-size: 12px;
     letter-spacing: 4px;
-
     margin-bottom: 12px;
 }
 
 .pagos .titulo-modulo h1 {
     color: var(--cafe-oscuro);
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 42px;
     font-weight: normal;
-
     margin: 0 0 15px;
 }
 
@@ -1047,15 +888,10 @@ button {
     font-size: 16px;
 }
 
-
-/* ESTADÍSTICAS */
-
 .pagos .estadisticas {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-
     gap: 22px;
-
     max-width: 1200px;
     margin: 0 auto 55px;
 }
@@ -1063,14 +899,10 @@ button {
 .pagos .pago-card {
     width: auto;
     min-height: 220px;
-
     padding: 30px 20px;
-
     background: white;
     border: 1px solid #e2d8ca;
-
     text-align: center;
-
     transition: 0.3s ease;
 }
 
@@ -1079,73 +911,54 @@ button {
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
 }
 
-
-/* ICONOS */
-
 .icon-pago {
     width: 58px;
     height: 58px;
-
     margin: 0 auto 18px;
-
     border: 1px solid var(--dorado);
     border-radius: 50%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     color: var(--dorado);
     font-size: 25px;
 }
 
 .pago-card h3 {
     color: var(--cafe-oscuro);
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 19px;
     font-weight: normal;
-
     margin: 0 0 10px;
 }
 
 .pago-card h2 {
     color: var(--dorado);
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 34px;
     font-weight: normal;
-
     margin: 0 0 8px;
 }
 
 .pago-card p {
     color: #77706a;
-
     font-family: Arial, sans-serif;
     font-size: 13px;
 }
 
-
-/* FORMULARIO DE PAGO */
-
 .formulario-pago {
     max-width: 1000px;
-
     margin: 0 auto 60px;
     padding: 40px;
-
     background: var(--fondo-beige);
 }
 
 .formulario-pago .section-title,
 .listado-pagos .section-title {
     color: var(--dorado);
-
     font-family: Arial, sans-serif;
     font-size: 12px;
     letter-spacing: 4px;
-
     text-align: center;
     margin-bottom: 12px;
 }
@@ -1153,23 +966,17 @@ button {
 .pago-form {
     background: white;
     padding: 35px;
-
     border: 1px solid #e2d8ca;
 }
 
 .pago-form h3 {
     color: var(--cafe-oscuro);
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 25px;
     font-weight: normal;
-
     text-align: center;
     margin: 0 0 30px;
 }
-
-
-/* CAMPOS PAGO */
 
 .form-grid {
     display: grid;
@@ -1177,26 +984,17 @@ button {
     gap: 22px;
 }
 
-
-/* BOTÓN PAGO */
-
 .boton-pago {
     display: block;
-
     margin: 30px auto 0;
     padding: 14px 32px;
-
     background: var(--cafe-oscuro);
     color: white;
-
     border: none;
-
     font-family: Arial, sans-serif;
     font-size: 13px;
     letter-spacing: 1px;
-
     cursor: pointer;
-
     transition: 0.3s ease;
 }
 
@@ -1204,9 +1002,6 @@ button {
     background: var(--cafe-suave);
     transform: translateY(-2px);
 }
-
-
-/* LISTADO PAGOS */
 
 .listado-pagos {
     max-width: 1100px;
@@ -1221,11 +1016,9 @@ button {
 
 .tabla-pagos h3 {
     color: var(--cafe-oscuro);
-
     font-family: Georgia, "Times New Roman", serif;
     font-size: 25px;
     font-weight: normal;
-
     margin: 0 0 25px;
 }
 
@@ -1236,27 +1029,21 @@ button {
 .tabla-pagos table {
     width: 100%;
     border-collapse: collapse;
-
     font-family: Arial, sans-serif;
 }
 
 .tabla-pagos th {
     background: var(--cafe-oscuro);
     color: white;
-
     padding: 14px 12px;
-
     text-align: left;
-
     font-size: 13px;
     font-weight: normal;
 }
 
 .tabla-pagos td {
     padding: 14px 12px;
-
     border-bottom: 1px solid #e5ddd3;
-
     color: #5f554e;
     font-size: 13px;
 }
@@ -1270,21 +1057,12 @@ button {
     font-weight: bold;
 }
 
-
-/* ESTADOS DE PAGO */
-
 .estado-pago {
     display: inline-block;
-
     padding: 6px 11px;
-
     border: 1px solid #d8cbbb;
-
     font-size: 12px;
 }
-
-
-/* PAGADO */
 
 .estado-pagado {
     color: #166534 !important;
@@ -1292,17 +1070,11 @@ button {
     border-color: #86efac !important;
 }
 
-
-/* PARCIAL */
-
 .estado-parcial {
     color: var(--naranja-texto) !important;
     background: var(--naranja-fondo) !important;
     border-color: #fdba74 !important;
 }
-
-
-/* PENDIENTE */
 
 .estado-pago-pendiente {
     color: #991b1b !important;
@@ -1310,47 +1082,28 @@ button {
     border-color: #fca5a5 !important;
 }
 
-
-/* ESTADO GRANDE */
-
 .estado-pago-grande {
     display: inline-block;
-
     padding: 7px 14px;
-
     border-radius: 8px;
-
     font-weight: 700;
 }
-
-
-/* ESTADO LISTA */
 
 .estado-pago-item {
     display: inline-block;
-
     padding: 5px 10px;
-
     border-radius: 7px;
-
     font-weight: 700;
 }
-
-
-/* BOTONES */
 
 .btn-editar,
 .btn-eliminar {
     padding: 7px 10px;
     margin: 2px;
-
     border: none;
-
     cursor: pointer;
-
     font-family: Arial, sans-serif;
     font-size: 12px;
-
     transition: 0.2s ease;
 }
 
@@ -1372,35 +1125,26 @@ button {
     background: var(--cafe-suave);
 }
 
-
-/* TABLA VACÍA */
-
 .tabla-vacia {
     padding: 55px 20px;
-
     background: white;
     border: 1px solid #e2d8ca;
-
     text-align: center;
 }
 
 .tabla-vacia h3 {
     color: var(--cafe-oscuro);
-
     font-family: Georgia, "Times New Roman", serif;
     font-weight: normal;
     font-size: 22px;
-
     margin: 0 0 10px;
 }
 
 .tabla-vacia p {
     color: #77706a;
-
     font-family: Arial, sans-serif;
     font-size: 14px;
 }
-
 
 /* =========================================================
    CALENDARIO - PMS
@@ -1410,17 +1154,15 @@ button {
     padding-bottom: 40px;
 }
 
-
-/* CONTROLES */
+/* =========================================================
+   CONTROLES DEL CALENDARIO
+   ========================================================= */
 
 .controles-calendario {
     display: flex;
     align-items: center;
-
     gap: 10px;
-
     margin: 25px 0 18px;
-
     flex-wrap: wrap;
 }
 
@@ -1428,21 +1170,16 @@ button {
 .boton-hoy {
     border: none;
     border-radius: 10px;
-
     padding: 10px 16px;
-
     font-size: 15px;
     font-weight: 600;
-
     cursor: pointer;
-
     transition: 0.2s ease;
 }
 
 .boton-calendario {
     background: #f1eee8;
     color: #5b4636;
-
     font-size: 20px;
     min-width: 42px;
 }
@@ -1453,66 +1190,80 @@ button {
 }
 
 .boton-hoy {
-    background: #5b4636;
+    background: var(--cafe-oscuro);
     color: white;
 }
 
 .boton-hoy:hover {
     transform: translateY(-1px);
-    opacity: 0.9;
+    background: var(--dorado);
 }
 
 .periodo-calendario {
     margin-left: 12px;
-
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 600;
-
-    color: #3f342c;
-
+    color: var(--cafe-oscuro);
     text-transform: capitalize;
 }
 
-
 /* =========================================================
-   CONTENEDOR DEL CALENDARIO
+   CONTENEDOR CALENDARIO
    ========================================================= */
 
 .tarjeta-calendario {
+    width: 100%;
     background: white;
-
     border-radius: 18px;
     border: 1px solid var(--borde-suave);
-
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
-
     overflow: hidden;
 }
 
 .calendario-scroll {
     width: 100%;
-
+    max-width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
-
     scrollbar-width: thin;
+    scrollbar-color: var(--dorado-claro) #f2eee9;
 }
 
+.calendario-scroll::-webkit-scrollbar {
+    height: 9px;
+}
+
+.calendario-scroll::-webkit-scrollbar-track {
+    background: #f2eee9;
+}
+
+.calendario-scroll::-webkit-scrollbar-thumb {
+    background: var(--dorado-claro);
+    border-radius: 10px;
+}
 
 /* =========================================================
    GRID PRINCIPAL
+   IMPORTANTE:
+   LOS DÍAS SIEMPRE SE MANTIENEN EN UNA SOLA FILA
    ========================================================= */
 
 .calendario-grid {
     display: grid;
 
-    grid-template-columns:
-        170px repeat(14, 110px);
+    /* La primera columna es la habitación */
+    grid-template-columns: 170px repeat(31, 105px);
 
+    /* Nunca reducir las columnas */
+    grid-auto-flow: row;
+
+    /* El ancho se adapta a todos los días */
     width: max-content;
     min-width: 100%;
-}
 
+    /* Evita que los elementos internos se compriman */
+    align-items: stretch;
+}
 
 /* =========================================================
    ESQUINA SUPERIOR
@@ -1521,8 +1272,7 @@ button {
 .calendario-esquina {
     position: sticky;
     left: 0;
-
-    z-index: 20;
+    z-index: 30;
 
     width: 170px;
     min-width: 170px;
@@ -1533,30 +1283,28 @@ button {
 
     padding-left: 18px;
 
-    background: #f7f3ee;
-
+    background: #f5f0e9;
     color: #65574c;
 
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.6px;
 
-    border-right: 2px solid #e4ddd4;
+    border-right: 2px solid #d9cdbf;
     border-bottom: 1px solid #e8e1d8;
 }
-
 
 /* =========================================================
    CABECERAS DE DÍAS
    ========================================================= */
 
 .calendario-dia {
-    width: 110px;
+    width: 105px;
+    min-width: 105px;
     height: 76px;
 
     display: flex;
     flex-direction: column;
-
     align-items: center;
     justify-content: center;
 
@@ -1570,11 +1318,8 @@ button {
 
 .calendario-dia span {
     font-size: 10px;
-
     text-transform: uppercase;
-
     color: #978b80;
-
     font-weight: 600;
 }
 
@@ -1585,16 +1330,22 @@ button {
 
 .calendario-dia small {
     font-size: 10px;
-
     color: #a09388;
-
     text-transform: capitalize;
 }
 
 .calendario-dia.dia-hoy {
-    background: var(--fondo-beige);
+    background: #eadbc9;
+    box-shadow: inset 0 -3px 0 var(--dorado);
 }
 
+.calendario-dia.dia-hoy strong {
+    color: var(--cafe-oscuro);
+}
+
+.calendario-dia.dia-hoy span {
+    color: var(--dorado);
+}
 
 /* =========================================================
    FILA DE HABITACIÓN
@@ -1605,39 +1356,38 @@ button {
 
     display: grid;
 
-    grid-template-columns:
-        170px 1fr;
+    grid-template-columns: 170px 1fr;
 
     min-height: 74px;
+
+    /* Muy importante para mantener todo horizontal */
+    width: max-content;
+    min-width: 100%;
 }
 
-
 /* =========================================================
-   NOMBRE DE HABITACIÓN
+   NOMBRE HABITACIÓN
    ========================================================= */
 
 .nombre-habitacion {
     position: sticky;
     left: 0;
-
-    z-index: 10;
+    z-index: 20;
 
     width: 170px;
+    min-width: 170px;
     min-height: 74px;
 
     display: flex;
     flex-direction: column;
-
     justify-content: center;
 
     padding: 10px 15px;
 
     background: white;
 
-    border-right: 2px solid #e4ddd4;
+    border-right: 2px solid #d9cdbf;
     border-bottom: 1px solid #ebe6df;
-
-    box-sizing: border-box;
 }
 
 .nombre-habitacion strong {
@@ -1647,11 +1397,9 @@ button {
 
 .nombre-habitacion span {
     margin-top: 4px;
-
     color: #978a7e;
     font-size: 11px;
 }
-
 
 /* =========================================================
    ÁREA DE DÍAS
@@ -1665,14 +1413,22 @@ button {
     min-height: 74px;
 
     background: white;
+
+    /* El contenido no puede saltar de línea */
+    width: max-content;
+    min-width: calc(31 * 105px);
+
+    /* Cada día ocupa exactamente una columna */
+    grid-template-columns: repeat(31, 105px);
 }
 
-
 /* =========================================================
-   CELDAS DEL CALENDARIO
+   CELDAS
    ========================================================= */
 
 .celda-dia {
+    width: 105px;
+    min-width: 105px;
     height: 74px;
 
     border-right: 1px solid #eee9e3;
@@ -1688,15 +1444,16 @@ button {
 }
 
 .celda-dia.dia-actual {
-    background: #fcfaf7;
+    background: #fcf8f2;
 }
 
 .celda-dia.dia-actual:hover {
     background: #f5eee6;
 }
 
-
-/* CELDA SELECCIONADA */
+/* =========================================================
+   CELDA SELECCIONADA
+   ========================================================= */
 
 .celda-seleccionada {
     background: #e9dfd4 !important;
@@ -1704,7 +1461,6 @@ button {
     box-shadow:
         inset 0 0 0 2px #8b735f;
 }
-
 
 /* =========================================================
    BARRA DE RESERVA
@@ -1724,13 +1480,13 @@ button {
     border-radius: 9px;
 
     background: var(--cafe);
+
     color: white;
 
     padding: 8px 12px;
 
     display: flex;
     flex-direction: column;
-
     justify-content: center;
 
     cursor: pointer;
@@ -1766,13 +1522,55 @@ button {
     margin-top: 4px;
 
     font-size: 10px;
+
     opacity: 0.82;
 
     white-space: nowrap;
 }
 
+/* =========================================================
+   COLORES DE RESERVAS
+   ========================================================= */
 
-/* ESTADO PAGO EN LA BARRA */
+/* Reserva normal */
+.barra-reserva {
+    background: linear-gradient(
+        135deg,
+        #6d5948,
+        #80684f
+    );
+}
+
+/* Reserva pagada */
+.barra-reserva.estado-pagado {
+    background: linear-gradient(
+        135deg,
+        #5f7457,
+        #728968
+    );
+}
+
+/* Reserva parcial */
+.barra-reserva.estado-parcial {
+    background: linear-gradient(
+        135deg,
+        #a8783f,
+        #bd9155
+    );
+}
+
+/* Reserva pendiente */
+.barra-reserva.estado-pendiente {
+    background: linear-gradient(
+        135deg,
+        #87584a,
+        #9d6858
+    );
+}
+
+/* =========================================================
+   ESTADO PAGO EN BARRA
+   ========================================================= */
 
 .barra-estado-pago {
     display: inline-block;
@@ -1785,7 +1583,6 @@ button {
     font-weight: 700;
 }
 
-
 /* =========================================================
    CALENDARIO VACÍO
    ========================================================= */
@@ -1796,7 +1593,6 @@ button {
     min-height: 280px;
 
     display: flex;
-
     align-items: center;
     justify-content: center;
 
@@ -1807,25 +1603,20 @@ button {
 
 .calendario-vacio > div {
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
     justify-content: center;
 }
 
 .calendario-vacio h3 {
     color: #51463d;
-
     margin: 12px 0 6px;
 }
 
 .calendario-vacio p {
     color: #8d8177;
-
     margin: 0;
 }
-
 
 /* =========================================================
    PANEL NUEVA RESERVA
@@ -1839,6 +1630,7 @@ button {
     background: white;
 
     border-radius: 18px;
+
     border: 1px solid var(--borde-suave);
 
     box-shadow:
@@ -1847,7 +1639,6 @@ button {
 
 .panel-titulo {
     display: flex;
-
     justify-content: space-between;
     align-items: center;
 
@@ -1856,18 +1647,13 @@ button {
 
 .panel-titulo h2 {
     margin: 4px 0 0;
-
     color: #40342c;
 }
-
-
-/* FORMULARIO CALENDARIO */
 
 .form-calendario {
     display: grid;
 
-    grid-template-columns:
-        repeat(4, 1fr);
+    grid-template-columns: repeat(4, 1fr);
 
     gap: 15px;
 
@@ -1878,9 +1664,6 @@ button {
     height: 44px;
 }
 
-
-/* TEXTAREA */
-
 .form-calendario textarea {
     width: 100%;
 
@@ -1889,6 +1672,7 @@ button {
     padding: 12px;
 
     border: 1px solid #ddd4cb;
+
     border-radius: 8px;
 
     font-family: inherit;
@@ -1905,19 +1689,14 @@ button {
     border-color: #8b735f;
 
     box-shadow:
-        0 0 0 3px rgba(139, 115, 95, 0.10);
+        0 0 0 3px rgba(139, 115, 95, 0.1);
 }
-
-
-/* INPUT DESHABILITADO */
 
 .form-calendario input:disabled {
     background: #f5f2ee;
     color: #6d6259;
-
     cursor: not-allowed;
 }
-
 
 /* =========================================================
    DETALLE DE RESERVA
@@ -1931,6 +1710,7 @@ button {
     background: white;
 
     border-radius: 18px;
+
     border: 1px solid var(--borde-suave);
 
     box-shadow:
@@ -1939,15 +1719,13 @@ button {
 
 .detalle-reserva-calendario h2 {
     margin: 5px 0 0;
-
     color: #40352e;
 }
 
 .detalle-grid {
     display: grid;
 
-    grid-template-columns:
-        repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr);
 
     gap: 18px;
 
@@ -1956,7 +1734,6 @@ button {
 
 .detalle-grid > div {
     display: flex;
-
     flex-direction: column;
 
     gap: 5px;
@@ -1980,17 +1757,14 @@ button {
 
 .detalle-grid strong {
     color: #493d34;
-
     font-size: 14px;
 }
-
-
-/* CERRAR DETALLE */
 
 .boton-cerrar-detalle {
     border: none;
 
     background: #eee8e1;
+
     color: #5b4d42;
 
     padding: 9px 16px;
@@ -2006,9 +1780,8 @@ button {
     background: #e3dbd2;
 }
 
-
 /* =========================================================
-   FORMULARIO DE PAGO DEL CALENDARIO
+   FORMULARIO DE PAGO CALENDARIO
    ========================================================= */
 
 .form-pago-calendario {
@@ -2032,7 +1805,6 @@ button {
 
 .form-pago-calendario h3 {
     margin: 0 0 5px;
-
     font-size: 21px;
 }
 
@@ -2090,11 +1862,13 @@ button {
     padding: 12px 22px;
 
     border: none;
+
     border-radius: 8px;
 
     cursor: pointer;
 
     background: #ddd;
+
     color: #333;
 
     font-weight: 600;
@@ -2103,7 +1877,6 @@ button {
 .boton-cancelar-pago:hover {
     background: #ccc;
 }
-
 
 /* =========================================================
    LOGIN CASA NOA
@@ -2132,22 +1905,14 @@ button {
     box-sizing: border-box;
 }
 
-
-/* CONTENEDOR */
-
 .login-contenedor {
     width: 100%;
     max-width: 430px;
-
     text-align: center;
 }
 
-
-/* LOGO */
-
 .login-logo {
     color: white;
-
     margin-bottom: 25px;
 }
 
@@ -2160,6 +1925,7 @@ button {
         serif;
 
     font-size: 38px;
+
     font-weight: normal;
 
     letter-spacing: 5px;
@@ -2173,11 +1939,9 @@ button {
     font-family: Arial, sans-serif;
 
     font-size: 10px;
+
     letter-spacing: 5px;
 }
-
-
-/* TARJETA */
 
 .login-card {
     background: white;
@@ -2192,9 +1956,6 @@ button {
     box-sizing: border-box;
 }
 
-
-/* ENCABEZADO */
-
 .login-encabezado {
     margin-bottom: 30px;
 }
@@ -2207,6 +1968,7 @@ button {
     font-family: Arial, sans-serif;
 
     font-size: 10px;
+
     letter-spacing: 3px;
 
     font-weight: bold;
@@ -2223,6 +1985,7 @@ button {
         serif;
 
     font-size: 30px;
+
     font-weight: normal;
 }
 
@@ -2233,9 +1996,6 @@ button {
 
     font-size: 13px;
 }
-
-
-/* CAMPOS LOGIN */
 
 .login-campo {
     display: flex;
@@ -2255,11 +2015,13 @@ button {
     font-family: Arial, sans-serif;
 
     font-size: 13px;
+
     font-weight: bold;
 }
 
 .login-campo input {
     width: 100%;
+
     height: 48px;
 
     padding: 0 14px;
@@ -2269,6 +2031,7 @@ button {
     border: 1px solid #d9cdbf;
 
     background: var(--fondo-suave);
+
     color: var(--texto);
 
     font-family: Arial, sans-serif;
@@ -2292,12 +2055,9 @@ button {
             181,
             138,
             91,
-            0.10
+            0.1
         );
 }
-
-
-/* CONTRASEÑA */
 
 .login-password {
     position: relative;
@@ -2313,6 +2073,7 @@ button {
     position: absolute;
 
     right: 8px;
+
     top: 7px;
 
     height: 34px;
@@ -2336,9 +2097,6 @@ button {
     color: var(--cafe-oscuro);
 }
 
-
-/* ERROR */
-
 .login-error {
     padding: 12px;
 
@@ -2356,9 +2114,6 @@ button {
 
     text-align: center;
 }
-
-
-/* ÉXITO */
 
 .login-exito {
     padding: 12px;
@@ -2378,16 +2133,15 @@ button {
     text-align: center;
 }
 
-
-/* BOTÓN LOGIN */
-
 .login-boton {
     width: 100%;
+
     height: 48px;
 
     border: none;
 
     background: var(--cafe-oscuro);
+
     color: white;
 
     font-family: Arial, sans-serif;
@@ -2407,9 +2161,6 @@ button {
     transform: translateY(-1px);
 }
 
-
-/* RECUPERAR */
-
 .login-recuperar {
     margin-top: 20px;
 }
@@ -2426,12 +2177,8 @@ button {
 
 .login-recuperar a:hover {
     color: var(--cafe-oscuro);
-
     text-decoration: underline;
 }
-
-
-/* PIE */
 
 .login-pie {
     margin-top: 22px;
@@ -2450,54 +2197,34 @@ button {
     letter-spacing: 1px;
 }
 
-
 /* =========================================================
-   RESPONSIVE
+   RESPONSIVE - TABLETS
    ========================================================= */
 
-
-/* ---------------------------------------------------------
-   TABLETS
-   --------------------------------------------------------- */
-
 @media (max-width: 900px) {
-
-    /* HABITACIONES */
 
     .estadisticas-habitaciones {
         grid-template-columns: repeat(2, 1fr);
     }
 
-
-    /* REPORTES */
-
     .reportes .estadisticas {
         grid-template-columns: repeat(2, 1fr);
     }
 
-
-    /* PAGOS */
-
     .pagos .estadisticas {
         grid-template-columns: repeat(2, 1fr);
     }
-
-
-    /* CALENDARIO */
 
     .form-calendario {
         grid-template-columns: 1fr 1fr;
     }
 }
 
-
-/* ---------------------------------------------------------
-   CELULARES
-   --------------------------------------------------------- */
+/* =========================================================
+   RESPONSIVE - CELULARES
+   ========================================================= */
 
 @media (max-width: 700px) {
-
-    /* NAVBAR */
 
     .navbar {
         height: auto;
@@ -2521,9 +2248,6 @@ button {
         font-size: 12px;
     }
 
-
-    /* INICIO */
-
     .inicio-hero {
         min-height: 430px;
 
@@ -2536,6 +2260,7 @@ button {
 
     .inicio h1 span {
         font-size: 20px;
+
         letter-spacing: 3px;
     }
 
@@ -2557,9 +2282,6 @@ button {
         max-width: 350px;
     }
 
-
-    /* PÁGINAS */
-
     .pagina {
         padding: 35px 20px 60px;
     }
@@ -2567,9 +2289,6 @@ button {
     .encabezado-pagina h1 {
         font-size: 32px;
     }
-
-
-    /* RESERVAS */
 
     .tarjeta-formulario,
     .tarjeta-listado {
@@ -2596,9 +2315,6 @@ button {
         min-width: 750px;
     }
 
-
-    /* HABITACIONES */
-
     .estadisticas-habitaciones {
         grid-template-columns: 1fr;
     }
@@ -2607,13 +2323,19 @@ button {
         padding: 15px;
     }
 
+    /* =====================================================
+       CALENDARIO MÓVIL
+       ===================================================== */
 
-    /* CALENDARIO */
+    .controles-calendario {
+        justify-content: flex-start;
+    }
 
     .periodo-calendario {
         width: 100%;
 
         margin-left: 0;
+
         margin-top: 5px;
 
         order: 3;
@@ -2621,9 +2343,13 @@ button {
         text-align: center;
     }
 
+    /*
+       Seguimos manteniendo TODO horizontal.
+       Solamente reducimos un poco el ancho de cada día.
+    */
+
     .calendario-grid {
-        grid-template-columns:
-            135px repeat(14, 100px);
+        grid-template-columns: 135px repeat(31, 90px);
     }
 
     .calendario-esquina,
@@ -2633,7 +2359,20 @@ button {
     }
 
     .calendario-dia {
-        width: 100px;
+        width: 90px;
+        min-width: 90px;
+    }
+
+    .dias-habitacion {
+        min-width: calc(31 * 90px);
+
+        grid-template-columns:
+            repeat(31, 90px);
+    }
+
+    .celda-dia {
+        width: 90px;
+        min-width: 90px;
     }
 
     .form-calendario {
@@ -2643,9 +2382,6 @@ button {
     .detalle-grid {
         grid-template-columns: 1fr;
     }
-
-
-    /* PAGOS */
 
     .pagos {
         padding: 40px 20px 60px;
@@ -2675,9 +2411,6 @@ button {
         padding: 20px;
     }
 
-
-    /* REPORTES */
-
     .reportes {
         padding: 40px 20px 60px;
     }
@@ -2702,9 +2435,6 @@ button {
         font-size: 27px;
     }
 
-
-    /* LOGIN */
-
     .login-pagina {
         padding: 20px 15px;
     }
@@ -2715,11 +2445,13 @@ button {
 
     .login-logo h1 {
         font-size: 31px;
+
         letter-spacing: 4px;
     }
 
     .login-logo span {
         font-size: 9px;
+
         letter-spacing: 4px;
     }
 
@@ -2728,10 +2460,9 @@ button {
     }
 }
 
-
-/* ---------------------------------------------------------
+/* =========================================================
    CELULARES PEQUEÑOS
-   --------------------------------------------------------- */
+   ========================================================= */
 
 @media (max-width: 480px) {
 
@@ -2745,6 +2476,7 @@ button {
 
     .botones-pago {
         flex-direction: column;
+
         align-items: stretch;
     }
 

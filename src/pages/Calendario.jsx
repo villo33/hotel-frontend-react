@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 
 function Calendario({
     reservas = [],
@@ -19,7 +19,7 @@ function Calendario({
     // CONFIGURACIÓN
     // =====================================================
 
-    const cantidadDias = 15;
+    const cantidadDias = 31;
     const anchoDia = 110;
 
     const [fechaInicio, setFechaInicio] = useState(
@@ -29,6 +29,10 @@ function Calendario({
             hoy.getDate()
         )
     );
+
+    const [fechaIr, setFechaIr] = useState("");
+
+    const calendarioScrollRef = useRef(null);
 
     // =====================================================
     // SELECCIÓN DE FECHAS
@@ -78,6 +82,8 @@ function Calendario({
 
                 const fecha = new Date(fechaInicio);
 
+                fecha.setHours(0, 0, 0, 0);
+
                 fecha.setDate(
                     fechaInicio.getDate() + index
                 );
@@ -93,6 +99,10 @@ function Calendario({
     // =====================================================
 
     function fechaTexto(fecha) {
+
+        if (!fecha) {
+            return "";
+        }
 
         const año = fecha.getFullYear();
 
@@ -114,17 +124,21 @@ function Calendario({
     function convertirFecha(texto) {
 
         if (!texto) {
-            return new Date();
+            return null;
         }
 
         const [año, mes, dia] =
             texto.split("-").map(Number);
 
-        return new Date(
+        const fecha = new Date(
             año,
             mes - 1,
             dia
         );
+
+        fecha.setHours(0, 0, 0, 0);
+
+        return fecha;
     }
 
     // =====================================================
@@ -182,7 +196,7 @@ function Calendario({
             new Date(fechaInicio);
 
         nuevaFecha.setDate(
-            nuevaFecha.getDate() + 7
+            nuevaFecha.getDate() + 15
         );
 
         setFechaInicio(nuevaFecha);
@@ -194,7 +208,7 @@ function Calendario({
             new Date(fechaInicio);
 
         nuevaFecha.setDate(
-            nuevaFecha.getDate() - 7
+            nuevaFecha.getDate() - 15
         );
 
         setFechaInicio(nuevaFecha);
@@ -202,32 +216,55 @@ function Calendario({
 
     function irHoy() {
 
-        setFechaInicio(
-            new Date(
-                hoy.getFullYear(),
-                hoy.getMonth(),
-                hoy.getDate()
-            )
+        const fechaHoy = new Date(
+            hoy.getFullYear(),
+            hoy.getMonth(),
+            hoy.getDate()
         );
+
+        setFechaInicio(fechaHoy);
+
+        setFechaIr(
+            fechaTexto(fechaHoy)
+        );
+
+        // Limpiar selección
+
+        setFechaSeleccionadaInicio(null);
+        setFechaSeleccionadaFin(null);
+        setHabitacionSeleccionada(null);
+        setNuevaReserva(null);
+        setReservaSeleccionada(null);
+    }
+
+    // =====================================================
+    // IR A UNA FECHA
+    // =====================================================
+
+    function irAFecha() {
+
+        if (!fechaIr) {
+            return;
+        }
+
+        const fecha =
+            convertirFecha(fechaIr);
+
+        if (!fecha) {
+            return;
+        }
+
+        setFechaInicio(fecha);
+
+        // Limpiar selección
+
+        setFechaSeleccionadaInicio(null);
+        setFechaSeleccionadaFin(null);
+        setHabitacionSeleccionada(null);
     }
 
     // =====================================================
     // BUSCAR RESERVA
-    //
-    // IMPORTANTE:
-    //
-    // Una reserva 4 → 6 ocupa:
-    //
-    // noche 4
-    // noche 5
-    //
-    // El día 6 queda disponible.
-    //
-    // Por eso:
-    //
-    // fecha >= entrada
-    // fecha < salida
-    //
     // =====================================================
 
     function obtenerReserva(habitacion, fecha) {
@@ -300,11 +337,20 @@ function Calendario({
             return Number(reserva.total);
         }
 
+        const entrada =
+            convertirFecha(reserva.entrada);
+
+        const salida =
+            convertirFecha(reserva.salida);
+
+        if (!entrada || !salida) {
+            return 0;
+        }
+
         const noches =
             Math.round(
                 (
-                    convertirFecha(reserva.salida) -
-                    convertirFecha(reserva.entrada)
+                    salida - entrada
                 ) /
                 (1000 * 60 * 60 * 24)
             );
@@ -392,10 +438,56 @@ function Calendario({
     }
 
     // =====================================================
+    // COMPROBAR CONFLICTO
+    // =====================================================
+
+    function existeConflicto(
+        habitacionNumero,
+        entrada,
+        salida,
+        reservaExcluir = null
+    ) {
+
+        return reservas.some((reserva) => {
+
+            // No comparar contra la misma reserva
+            if (
+                reservaExcluir &&
+                String(reserva.id) ===
+                String(reservaExcluir.id)
+            ) {
+                return false;
+            }
+
+            if (
+                String(reserva.habitacion) !==
+                String(habitacionNumero)
+            ) {
+                return false;
+            }
+
+            if (
+                !reserva.entrada ||
+                !reserva.salida
+            ) {
+                return false;
+            }
+
+            return (
+                entrada < reserva.salida &&
+                salida > reserva.entrada
+            );
+        });
+    }
+
+    // =====================================================
     // SELECCIONAR FECHA
     // =====================================================
 
-    function seleccionarFecha(habitacion, fecha) {
+    function seleccionarFecha(
+        habitacion,
+        fecha
+    ) {
 
         const reservaExistente =
             obtenerReserva(
@@ -425,17 +517,19 @@ function Calendario({
 
             setFechaSeleccionadaFin(null);
 
+            setHabitacionSeleccionada(null);
+
             return;
         }
 
         // =================================================
-        // PRIMER CLIC
+        // SI ESTAMOS CAMBIANDO DE HABITACIÓN
         // =================================================
 
         if (
-            !fechaSeleccionadaInicio ||
-            habitacionSeleccionada?.id !==
-            habitacion.id
+            habitacionSeleccionada &&
+            String(habitacionSeleccionada.id) !==
+            String(habitacion.id)
         ) {
 
             setFechaSeleccionadaInicio(
@@ -448,6 +542,36 @@ function Calendario({
                 habitacion
             );
 
+            setNuevaReserva(null);
+
+            setReservaSeleccionada(null);
+
+            return;
+        }
+
+        // =================================================
+        // PRIMER CLIC
+        //
+        // EJEMPLO:
+        // CLIC EN 5
+        //
+        // ENTRADA = 5
+        // =================================================
+
+        if (!fechaSeleccionadaInicio) {
+
+            setFechaSeleccionadaInicio(
+                new Date(fecha)
+            );
+
+            setFechaSeleccionadaFin(null);
+
+            setHabitacionSeleccionada(
+                habitacion
+            );
+
+            setNuevaReserva(null);
+
             setReservaSeleccionada(null);
 
             setMostrarPago(false);
@@ -457,6 +581,15 @@ function Calendario({
 
         // =================================================
         // SEGUNDO CLIC
+        //
+        // EJEMPLO:
+        // PRIMER CLIC = 5
+        // SEGUNDO CLIC = 8
+        //
+        // ENTRADA = 5
+        // SALIDA = 8
+        //
+        // NOCHES = 3
         // =================================================
 
         let inicio =
@@ -467,8 +600,11 @@ function Calendario({
         let fin =
             new Date(fecha);
 
-        // Si se selecciona primero una fecha
-        // posterior, se invierten.
+        inicio.setHours(0, 0, 0, 0);
+        fin.setHours(0, 0, 0, 0);
+
+        // Si selecciona primero 8 y después 5,
+        // se ordenan automáticamente.
 
         if (fin < inicio) {
 
@@ -500,45 +636,14 @@ function Calendario({
 
         // =================================================
         // COMPROBAR CONFLICTO
-        //
-        // Ejemplo:
-        //
-        // Reserva existente:
-        // 4 → 6
-        //
-        // Nueva:
-        // 6 → 8
-        //
-        // NO hay conflicto.
-        //
-        // Porque:
-        //
-        // 6 < 6  = falso
-        //
         // =================================================
 
         const conflicto =
-            reservas.some((reserva) => {
-
-                if (
-                    String(reserva.habitacion) !==
-                    String(habitacion.numero)
-                ) {
-                    return false;
-                }
-
-                if (
-                    !reserva.entrada ||
-                    !reserva.salida
-                ) {
-                    return false;
-                }
-
-                return (
-                    entrada < reserva.salida &&
-                    salida > reserva.entrada
-                );
-            });
+            existeConflicto(
+                habitacion.numero,
+                entrada,
+                salida
+            );
 
         if (conflicto) {
 
@@ -553,23 +658,16 @@ function Calendario({
         // NOCHES
         // =================================================
 
-        const fechaEntrada =
-            convertirFecha(entrada);
-
-        const fechaSalida =
-            convertirFecha(salida);
-
         const noches =
             Math.round(
                 (
-                    fechaSalida -
-                    fechaEntrada
+                    fin - inicio
                 ) /
                 (1000 * 60 * 60 * 24)
             );
 
         // =================================================
-        // NUEVA RESERVA
+        // CREAR PRE-RESERVA
         // =================================================
 
         setNuevaReserva({
@@ -595,20 +693,43 @@ function Calendario({
             observaciones: ""
         });
 
-        setFechaSeleccionadaInicio(null);
+        // Guardamos también el rango seleccionado
+        // para que se vea visualmente.
 
-        setFechaSeleccionadaFin(null);
+        setFechaSeleccionadaInicio(
+            inicio
+        );
+
+        setFechaSeleccionadaFin(
+            fin
+        );
+
+        setHabitacionSeleccionada(
+            habitacion
+        );
+
+        setReservaSeleccionada(null);
     }
 
     // =====================================================
-    // FECHA SELECCIONADA
+    // ¿FECHA SELECCIONADA?
     // =====================================================
 
-    function estaSeleccionada(fecha) {
+    function estaSeleccionada(
+        fecha,
+        habitacion
+    ) {
 
         if (
             !fechaSeleccionadaInicio ||
             !habitacionSeleccionada
+        ) {
+            return false;
+        }
+
+        if (
+            String(habitacionSeleccionada.id) !==
+            String(habitacion.id)
         ) {
             return false;
         }
@@ -621,15 +742,25 @@ function Calendario({
                 fechaSeleccionadaInicio
             );
 
+        // Primer clic:
+        // solamente se marca la entrada.
+
         if (!fechaSeleccionadaFin) {
 
-            return actual === inicio;
+            return (
+                actual === inicio
+            );
         }
 
         const fin =
             fechaTexto(
                 fechaSeleccionadaFin
             );
+
+        // La salida no se pinta como noche.
+        // Se pintan solamente los días
+        // desde entrada hasta el día anterior
+        // a la salida.
 
         return (
             actual >= inicio &&
@@ -638,43 +769,74 @@ function Calendario({
     }
 
     // =====================================================
-    // POSICIÓN DE LA RESERVA
-    //
-    // ESTA ES LA PARTE MÁS IMPORTANTE.
-    //
-    // La barra NO empieza en el borde
-    // de la cuadrícula.
-    //
-    // Empieza en el CENTRO del día de entrada.
-    //
-    // Y termina en el CENTRO del día de salida.
-    //
-    // Ejemplo:
-    //
-    // 4 → 5
-    //
-    //       4          5          6
-    //       |----------●----------|
-    //                  ↑
-    //                centro
-    //
-    // 5 → 7
-    //
-    //       4          5          6          7
-    //                  ●----------|----------●
-    //
-    // Por lo tanto:
-    //
-    // 4 → 5
-    // y
-    // 5 → 7
-    //
-    // se encuentran exactamente en el
-    // mismo punto.
-    //
+    // ¿ES LA FECHA DE ENTRADA?
     // =====================================================
 
-    function obtenerPosicionReserva(reserva) {
+    function esFechaEntrada(
+        fecha,
+        habitacion
+    ) {
+
+        if (
+            !fechaSeleccionadaInicio ||
+            !habitacionSeleccionada
+        ) {
+            return false;
+        }
+
+        if (
+            String(habitacionSeleccionada.id) !==
+            String(habitacion.id)
+        ) {
+            return false;
+        }
+
+        return (
+            fechaTexto(fecha) ===
+            fechaTexto(
+                fechaSeleccionadaInicio
+            )
+        );
+    }
+
+    // =====================================================
+    // ¿ES LA FECHA DE SALIDA?
+    // =====================================================
+
+    function esFechaSalida(
+        fecha,
+        habitacion
+    ) {
+
+        if (
+            !fechaSeleccionadaFin ||
+            !habitacionSeleccionada
+        ) {
+            return false;
+        }
+
+        if (
+            String(habitacionSeleccionada.id) !==
+            String(habitacion.id)
+        ) {
+            return false;
+        }
+
+        return (
+            fechaTexto(fecha) ===
+            fechaTexto(
+                fechaSeleccionadaFin
+            )
+        );
+    }
+
+    // =====================================================
+    // POSICIÓN DE RESERVA
+    // =====================================================
+
+    function obtenerPosicionReserva(
+        reserva
+    ) {
 
         if (
             !reserva.entrada ||
@@ -710,10 +872,6 @@ function Calendario({
             0
         );
 
-        // =================================================
-        // COLUMNA DE ENTRADA
-        // =================================================
-
         const columnaEntrada =
             Math.round(
                 (
@@ -722,10 +880,6 @@ function Calendario({
                 ) /
                 (1000 * 60 * 60 * 24)
             );
-
-        // =================================================
-        // COLUMNA DE SALIDA
-        // =================================================
 
         const columnaSalida =
             Math.round(
@@ -736,68 +890,42 @@ function Calendario({
                 (1000 * 60 * 60 * 24)
             );
 
+        const anchoCalendario =
+            cantidadDias * anchoDia;
+
         // =================================================
-        // CENTRO DEL DÍA DE ENTRADA
+        // POSICIÓN
         // =================================================
 
         let izquierda =
             columnaEntrada *
-            anchoDia +
-            anchoDia / 2;
-
-        // =================================================
-        // CENTRO DEL DÍA DE SALIDA
-        // =================================================
+            anchoDia;
 
         let derecha =
             columnaSalida *
-            anchoDia +
-            anchoDia / 2;
-
-        // =================================================
-        // CALENDARIO
-        // =================================================
-
-        const anchoCalendario =
-            cantidadDias *
             anchoDia;
 
         // =================================================
-        // SI LA RESERVA EMPIEZA ANTES
+        // RECORTE VISUAL
         // =================================================
 
-        if (izquierda < 0) {
-
-            izquierda = 0;
-        }
-
-        // =================================================
-        // SI LA RESERVA TERMINA DESPUÉS
-        // =================================================
-
-        if (
-            derecha >
-            anchoCalendario
-        ) {
-
-            derecha =
-                anchoCalendario;
-        }
-
-        // =================================================
-        // ANCHO
-        // =================================================
-
-        const ancho =
+        izquierda =
             Math.max(
-                derecha -
                 izquierda,
                 0
             );
 
-        // =================================================
-        // NOCHES
-        // =================================================
+        derecha =
+            Math.min(
+                derecha,
+                anchoCalendario
+            );
+
+        const ancho =
+            Math.max(
+                derecha - izquierda,
+                0
+            );
 
         const noches =
             Math.max(
@@ -897,35 +1025,11 @@ function Calendario({
         // =================================================
 
         const conflicto =
-            reservas.some((reserva) => {
-
-                if (
-                    String(
-                        reserva.habitacion
-                    ) !==
-                    String(
-                        nuevaReserva.habitacion
-                    )
-                ) {
-
-                    return false;
-                }
-
-                if (
-                    !reserva.entrada ||
-                    !reserva.salida
-                ) {
-
-                    return false;
-                }
-
-                return (
-                    nuevaReserva.entrada <
-                    reserva.salida &&
-                    nuevaReserva.salida >
-                    reserva.entrada
-                );
-            });
+            existeConflicto(
+                nuevaReserva.habitacion,
+                nuevaReserva.entrada,
+                nuevaReserva.salida
+            );
 
         if (conflicto) {
 
@@ -1012,9 +1116,15 @@ function Calendario({
 
         agregarReserva(reserva);
 
+        // Limpiar todo
+
         setNuevaReserva(null);
 
         setHabitacionSeleccionada(null);
+
+        setFechaSeleccionadaInicio(null);
+
+        setFechaSeleccionadaFin(null);
 
         alert(
             "Reserva creada correctamente."
@@ -1117,7 +1227,10 @@ function Calendario({
         const valor =
             Number(valorPago);
 
-        if (!valor || valor <= 0) {
+        if (
+            !valor ||
+            valor <= 0
+        ) {
 
             alert(
                 "Ingrese un valor de pago válido."
@@ -1194,6 +1307,44 @@ function Calendario({
     }
 
     // =====================================================
+    // IR AUTOMÁTICAMENTE A LA RESERVA
+    // =====================================================
+
+    useEffect(() => {
+
+        if (
+            !reservaSeleccionada?.entrada
+        ) {
+            return;
+        }
+
+        const entrada =
+            convertirFecha(
+                reservaSeleccionada.entrada
+            );
+
+        if (!entrada) {
+            return;
+        }
+
+        const inicio =
+            new Date(entrada);
+
+        inicio.setDate(
+            inicio.getDate() - 3
+        );
+
+        setFechaInicio(
+            inicio
+        );
+
+        setFechaIr(
+            fechaTexto(entrada)
+        );
+
+    }, [reservaSeleccionada]);
+
+    // =====================================================
     // RENDER
     // =====================================================
 
@@ -1228,29 +1379,35 @@ function Calendario({
 
             <div className="controles-calendario">
 
-                <button
-                    type="button"
-                    className="boton-calendario"
-                    onClick={retroceder}
-                >
-                    ←
-                </button>
+                <div className="navegacion-calendario">
 
-                <button
-                    type="button"
-                    className="boton-hoy"
-                    onClick={irHoy}
-                >
-                    Hoy
-                </button>
+                    <button
+                        type="button"
+                        className="boton-calendario"
+                        onClick={retroceder}
+                        title="Período anterior"
+                    >
+                        ←
+                    </button>
 
-                <button
-                    type="button"
-                    className="boton-calendario"
-                    onClick={avanzar}
-                >
-                    →
-                </button>
+                    <button
+                        type="button"
+                        className="boton-hoy"
+                        onClick={irHoy}
+                    >
+                        Hoy
+                    </button>
+
+                    <button
+                        type="button"
+                        className="boton-calendario"
+                        onClick={avanzar}
+                        title="Siguiente período"
+                    >
+                        →
+                    </button>
+
+                </div>
 
                 <div className="periodo-calendario">
 
@@ -1272,6 +1429,32 @@ function Calendario({
 
                 </div>
 
+                <div className="ir-fecha-calendario">
+
+                    <label>
+                        Ir a fecha
+                    </label>
+
+                    <input
+                        type="date"
+                        value={fechaIr}
+                        onChange={(e) =>
+                            setFechaIr(
+                                e.target.value
+                            )
+                        }
+                    />
+
+                    <button
+                        type="button"
+                        className="boton-ir-fecha"
+                        onClick={irAFecha}
+                    >
+                        Ir
+                    </button>
+
+                </div>
+
             </div>
 
             {/* =================================================
@@ -1280,7 +1463,10 @@ function Calendario({
 
             <section className="tarjeta-calendario">
 
-                <div className="calendario-scroll">
+                <div
+                    className="calendario-scroll"
+                    ref={calendarioScrollRef}
+                >
 
                     <div className="calendario-grid">
 
@@ -1348,7 +1534,7 @@ function Calendario({
                                 >
 
                                     {/* =================================================
-                                        NOMBRE HABITACIÓN
+                                        NOMBRE
                                     ================================================= */}
 
                                     <div className="nombre-habitacion">
@@ -1395,10 +1581,21 @@ function Calendario({
 
                                                 const seleccionada =
                                                     estaSeleccionada(
-                                                        fecha
-                                                    ) &&
-                                                    habitacionSeleccionada?.id ===
-                                                    habitacion.id;
+                                                        fecha,
+                                                        habitacion
+                                                    );
+
+                                                const esEntrada =
+                                                    esFechaEntrada(
+                                                        fecha,
+                                                        habitacion
+                                                    );
+
+                                                const esSalida =
+                                                    esFechaSalida(
+                                                        fecha,
+                                                        habitacion
+                                                    );
 
                                                 return (
 
@@ -1422,6 +1619,16 @@ function Calendario({
                                                                     ? "celda-seleccionada"
                                                                     : ""
                                                             }
+                                                            ${
+                                                                esEntrada
+                                                                    ? "celda-entrada"
+                                                                    : ""
+                                                            }
+                                                            ${
+                                                                esSalida
+                                                                    ? "celda-salida"
+                                                                    : ""
+                                                            }
                                                         `}
                                                         onClick={() =>
                                                             seleccionarFecha(
@@ -1429,10 +1636,76 @@ function Calendario({
                                                                 fecha
                                                             )
                                                         }
-                                                    />
+                                                    >
+
+                                                        {/* Indicador de entrada */}
+
+                                                        {esEntrada && (
+                                                            <span className="indicador-entrada">
+                                                                Entrada
+                                                            </span>
+                                                        )}
+
+                                                        {/* Indicador de salida */}
+
+                                                        {esSalida && (
+                                                            <span className="indicador-salida">
+                                                                Salida
+                                                            </span>
+                                                        )}
+
+                                                    </div>
 
                                                 );
                                             }
+                                        )}
+
+                                        {/* =================================================
+                                            LÍNEAS VERTICALES
+                                            
+                                            IMPORTANTE:
+                                            zIndex 2
+                                            Las reservas están por encima.
+                                        ================================================= */}
+
+                                        {fechas.map(
+                                            (
+                                                fecha,
+                                                index
+                                            ) => (
+
+                                                <div
+                                                    key={
+                                                        `division-${fechaTexto(
+                                                            fecha
+                                                        )}`
+                                                    }
+                                                    className="division-dia-calendario"
+                                                    style={{
+                                                        position:
+                                                            "absolute",
+
+                                                        left:
+                                                            `${index * anchoDia}px`,
+
+                                                        top:
+                                                            0,
+
+                                                        bottom:
+                                                            0,
+
+                                                        width:
+                                                            "1px",
+
+                                                        zIndex:
+                                                            2,
+
+                                                        pointerEvents:
+                                                            "none"
+                                                    }}
+                                                />
+
+                                            )
                                         )}
 
                                         {/* =================================================
@@ -1498,7 +1771,7 @@ function Calendario({
                                                                     "6px",
 
                                                                 zIndex:
-                                                                    5,
+                                                                    10,
 
                                                                 boxSizing:
                                                                     "border-box",
@@ -1532,6 +1805,17 @@ function Calendario({
                                                                     ""
                                                                 );
 
+                                                                setFechaSeleccionadaInicio(
+                                                                    null
+                                                                );
+
+                                                                setFechaSeleccionadaFin(
+                                                                    null
+                                                                );
+
+                                                                setHabitacionSeleccionada(
+                                                                    null
+                                                                );
                                                             }}
                                                         >
 
@@ -1584,62 +1868,6 @@ function Calendario({
                                                     );
                                                 }
                                             )}
-
-                                        {/* =================================================
-                                            DIVISIONES DE LOS DÍAS
-                                            
-                                            IMPORTANTE:
-                                            Estas líneas están EN EL CENTRO
-                                            de cada cuadrícula.
-
-                                            NO se crean dos líneas.
-
-                                            El centro del día es:
-                                            
-                                            index * anchoDia + anchoDia / 2
-                                        ================================================= */}
-
-                                        {fechas.map(
-                                            (
-                                                fecha,
-                                                index
-                                            ) => (
-
-                                                <div
-                                                    key={
-                                                        `division-${fechaTexto(
-                                                            fecha
-                                                        )}`
-                                                    }
-                                                    style={{
-                                                        position:
-                                                            "absolute",
-
-                                                        left:
-                                                            `${index * anchoDia + anchoDia / 2}px`,
-
-                                                        top:
-                                                            0,
-
-                                                        bottom:
-                                                            0,
-
-                                                        width:
-                                                            "1px",
-
-                                                        background:
-                                                            "rgba(139, 94, 60, 0.40)",
-
-                                                        zIndex:
-                                                            8,
-
-                                                        pointerEvents:
-                                                            "none"
-                                                    }}
-                                                />
-
-                                            )
-                                        )}
 
                                     </div>
 
@@ -1723,10 +1951,50 @@ function Calendario({
                                     null
                                 );
 
+                                setHabitacionSeleccionada(
+                                    null
+                                );
+
                             }}
                         >
                             ×
                         </button>
+
+                    </div>
+
+                    {/* RESUMEN DE FECHAS */}
+
+                    <div className="resumen-fechas-seleccionadas">
+
+                        <div>
+                            <span>
+                                Entrada
+                            </span>
+
+                            <strong>
+                                {nuevaReserva.entrada}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>
+                                Salida
+                            </span>
+
+                            <strong>
+                                {nuevaReserva.salida}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>
+                                Noches
+                            </span>
+
+                            <strong>
+                                {nuevaReserva.noches}
+                            </strong>
+                        </div>
 
                     </div>
 
